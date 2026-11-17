@@ -1,0 +1,21 @@
+{
+  "p1_summary.json": {
+    "all_summary_fields_match": true,
+    "compared_fields": 24
+  },
+  "p2_control_summary.json": {
+    "all_summary_fields_match": true,
+    "compared_fields": 10
+  },
+  "tests_passed": 14,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "windows_csv_files_individually_compared": false,
+  "github_execution_verified": false,
+  "evidence_sha256": {
+    "run_log.txt": "1fd7608bc81a9c2bb8c3caa91f6c8c019154367309e4c0024e820b0d0fbc86bd",
+    "environment.json": "2c5aff2b00e875946895009e76f22027b5b5864339ce17fe5f7517cd0bf8f576"
+  }
+}

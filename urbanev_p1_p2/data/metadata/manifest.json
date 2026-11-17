@@ -1,0 +1,544 @@
+{
+  "fetched_at_utc": "2026-11-16T19:31:30.007415+00:00",
+  "dataset_doi": "10.5061/dryad.np5hqc04z",
+  "archive_url": "https://drive.usercontent.google.com/download?id=1OEpo-XDocd33aK3MbgDt9S5bcqwiAFPQ&export=download&confirm=t",
+  "archive_size": 647305188,
+  "license": "CC0-1.0",
+  "coordinate_system": "GCJ-02 according to author repository",
+  "timestamp_timezone": "Local clock, Asia/Shanghai assumed; no timezone conversion",
+  "audit_start": "2022-12-10",
+  "audit_end_exclusive": "2023-01-07",
+  "guard_range": [
+    "2022-12-09 23:55:00",
+    "2023-01-07 00:00:00"
+  ],
+  "train_start": "2022-12-10",
+  "train_end_exclusive": "2022-12-24",
+  "test_start": "2022-12-24",
+  "test_end_exclusive": "2023-01-07",
+  "sample_rule": "30 nearest statically valid raw 7 kW AC stations to minimum station_id, distance then station_id tie-break; no usage values used",
+  "anchor_station_id": 1001,
+  "eligible_static_count": 1085,
+  "max_anchor_distance_m": 6950.9959614481195,
+  "metadata": {
+    "station_information.csv": {
+      "member": "UrbanEVDataset/20220901-20230228_station-raw/station_information.csv",
+      "sha256": "825787fd4f61c2692329d040cfc0f7bd95b824b013ee307396913bedeb7b85c7"
+    },
+    "pile_rated_power.csv": {
+      "member": "UrbanEVDataset/20220901-20230228_station-raw/pile_rated_power.csv",
+      "sha256": "93c3256228bcbb7af4eb1737d69ab1a2cefec316abd9e82fe4f5cc11de32b397"
+    }
+  },
+  "members": [
+    {
+      "station_id": 1001,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1001.csv",
+      "full_member_sha256": "54de578e50acf409bd3e5e9539fea7dcfeea053ccca12f265a363e2feac18fb0",
+      "subset_sha256": "69e20a42462e802aae1e80d470bf7111044fc7ed22f7c366fe9eeaadb9775eb7",
+      "source_csv_bytes": 3123606,
+      "compressed_bytes": 155222,
+      "subset_rows": 8066,
+      "subset_bytes": 561174
+    },
+    {
+      "station_id": 1002,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1002.csv",
+      "full_member_sha256": "fc9609f39c4d054c3054ec6f6a521b01a74f938ac4b9d8d31a9bcb81b784f36d",
+      "subset_sha256": "9f75a9ce56c9a552a415009f224a964349eb9736d51b266c22f4ebdbbfda486b",
+      "source_csv_bytes": 3741189,
+      "compressed_bytes": 152646,
+      "subset_rows": 8066,
+      "subset_bytes": 684404
+    },
+    {
+      "station_id": 1003,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1003.csv",
+      "full_member_sha256": "c0f1523313118e08e7ba35123a87f85f51c2d3937c3e61910b5072ce6661d240",
+      "subset_sha256": "1374345986d1f4821862b2b2e28431c6a666f25b964181055f79c344d116e553",
+      "source_csv_bytes": 2486530,
+      "compressed_bytes": 142026,
+      "subset_rows": 8066,
+      "subset_bytes": 418631
+    },
+    {
+      "station_id": 1013,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1013.csv",
+      "full_member_sha256": "265acf4ba6b3c77c96d42c3214af5ce3a587d61e13d9209092dfe2d1629537af",
+      "subset_sha256": "2b8be48470de1fb8511a2f8753b6d63d3d38407c6578728d32f5c21253bde427",
+      "source_csv_bytes": 3516718,
+      "compressed_bytes": 151608,
+      "subset_rows": 8066,
+      "subset_bytes": 646543
+    },
+    {
+      "station_id": 1014,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1014.csv",
+      "full_member_sha256": "a2d1073d250b0c62b7b38aac0713cda6ca609b4d3da7fd82205ffd0c2e306ffe",
+      "subset_sha256": "3d42f2fc4276ea866632a2228a5a1d184396e7ccde45d79fab6ba07a93806189",
+      "source_csv_bytes": 3839095,
+      "compressed_bytes": 149362,
+      "subset_rows": 8066,
+      "subset_bytes": 603883
+    },
+    {
+      "station_id": 1015,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1015.csv",
+      "full_member_sha256": "a054f75af25d7dafe9258e2898f18a178d2d3f342c178231b877a6082b4e9a6d",
+      "subset_sha256": "44f5bc7c214067c97afd277a781f6440945ef56d9383aec12330826f4ded826c",
+      "source_csv_bytes": 3838430,
+      "compressed_bytes": 149371,
+      "subset_rows": 8066,
+      "subset_bytes": 626704
+    },
+    {
+      "station_id": 1016,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1016.csv",
+      "full_member_sha256": "b5a3ea794271a3032d0182c1d60133e12edafc1c60deaba2b0ad0b1f59bd4f9f",
+      "subset_sha256": "ed63c3aabedba2ed4d17a3c274bd19aaf21455072633b9f6c33f044f75cf70db",
+      "source_csv_bytes": 3344236,
+      "compressed_bytes": 152143,
+      "subset_rows": 8066,
+      "subset_bytes": 598661
+    },
+    {
+      "station_id": 1017,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1017.csv",
+      "full_member_sha256": "8f71aa349f5c7900049df0f6b11d88dc5867abeac022ee7f7fd2051492991ece",
+      "subset_sha256": "95092b6c7218d58900f841665a571e92e2b66d1d6d6d33e238b46b3cd7a249c5",
+      "source_csv_bytes": 3744856,
+      "compressed_bytes": 148209,
+      "subset_rows": 8066,
+      "subset_bytes": 590106
+    },
+    {
+      "station_id": 1022,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1022.csv",
+      "full_member_sha256": "4401a5869b534797513389a13151a0894864e1824709aa22b31439997988061a",
+      "subset_sha256": "bc2bcdb807d123091723da951e157e978acede0cc05af277562c2a17ce8dbafb",
+      "source_csv_bytes": 3923484,
+      "compressed_bytes": 155310,
+      "subset_rows": 8066,
+      "subset_bytes": 635358
+    },
+    {
+      "station_id": 1027,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1027.csv",
+      "full_member_sha256": "5c76ac906992b747123967ee15ec7e729547f1c15e9a99135a5ca838ce855d1e",
+      "subset_sha256": "65b153d528a036eb1eff13fa4a342ce5cdfa69620faf8bcb7412a4e3af38afa9",
+      "source_csv_bytes": 3933915,
+      "compressed_bytes": 153349,
+      "subset_rows": 8066,
+      "subset_bytes": 633536
+    },
+    {
+      "station_id": 1031,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1031.csv",
+      "full_member_sha256": "858d5c2afe1a4358fe1937534b3abebe37c02f9cbe74eb37b8ba64b19d00754a",
+      "subset_sha256": "c406acdcc91e1791f3e7ece05a5d9e170b52e70b65228e140cac9d95d0b28a2d",
+      "source_csv_bytes": 3137399,
+      "compressed_bytes": 148293,
+      "subset_rows": 8066,
+      "subset_bytes": 495149
+    },
+    {
+      "station_id": 1032,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1032.csv",
+      "full_member_sha256": "ffee147a505da4345582038290b1efcc0f253cd19bab1ceec44eddae34c503f7",
+      "subset_sha256": "42e9fb0981117ecaa8f9d17ad82c9d70f46d5b72907171378760c12e96b64f19",
+      "source_csv_bytes": 3584414,
+      "compressed_bytes": 151073,
+      "subset_rows": 8066,
+      "subset_bytes": 558897
+    },
+    {
+      "station_id": 1035,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1035.csv",
+      "full_member_sha256": "451f3dbb111ab5d2f9030bb50274c51e97ada31199136b1c72b3b965535342da",
+      "subset_sha256": "16145beb1e1855c5dd568989ac392a5aeec67f69786ef6479a8af7607144ffc7",
+      "source_csv_bytes": 4061038,
+      "compressed_bytes": 161410,
+      "subset_rows": 8066,
+      "subset_bytes": 658580
+    },
+    {
+      "station_id": 1037,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1037.csv",
+      "full_member_sha256": "9f80f3ca35165c7f78628517afa84296bfdc4d24a40dfe273a2437198befb821",
+      "subset_sha256": "708dab008eec24ae243047e8dda0b8f2bea8a00b8e98ecf1634e9d3be3b194c6",
+      "source_csv_bytes": 4155355,
+      "compressed_bytes": 178668,
+      "subset_rows": 8066,
+      "subset_bytes": 644782
+    },
+    {
+      "station_id": 1041,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1041.csv",
+      "full_member_sha256": "a30fbd69412ed302bc2863b3d3a420037384fb9247a6d531ac6e2aa468cacfdb",
+      "subset_sha256": "34a3f4b796b78f152c53e39aed7880074c5ffeea9632966b5d8065236c6bde18",
+      "source_csv_bytes": 3769554,
+      "compressed_bytes": 150859,
+      "subset_rows": 8066,
+      "subset_bytes": 601010
+    },
+    {
+      "station_id": 1044,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1044.csv",
+      "full_member_sha256": "783f351ccf98317af94aded106c21dad13354f26ec52c97d8294a00f9dcbdba8",
+      "subset_sha256": "22c0d176d0844bcc488684cbe4eb989d05baaa723d515c910d051c643e508b87",
+      "source_csv_bytes": 3706451,
+      "compressed_bytes": 149931,
+      "subset_rows": 8066,
+      "subset_bytes": 570482
+    },
+    {
+      "station_id": 1049,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1049.csv",
+      "full_member_sha256": "f75a791b48d62d70e1c5465cf0d8a71988093261117ccb03ab49ca7712e2914f",
+      "subset_sha256": "6a70afd8779b3153951bdda5b890c771524155d7b04b1c4e55cde08f654bbc09",
+      "source_csv_bytes": 3653156,
+      "compressed_bytes": 151949,
+      "subset_rows": 8066,
+      "subset_bytes": 572850
+    },
+    {
+      "station_id": 1052,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1052.csv",
+      "full_member_sha256": "a3253adc412388a8a87ce8abec096d5dc3c2565b27965d8c017002ddc0b3c0eb",
+      "subset_sha256": "dd5175c51aad8edba38c86e7d81ed19198d9919a4db96fb2f3c2d892908cbe0f",
+      "source_csv_bytes": 3689541,
+      "compressed_bytes": 151135,
+      "subset_rows": 8066,
+      "subset_bytes": 681738
+    },
+    {
+      "station_id": 1054,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1054.csv",
+      "full_member_sha256": "4ff6c132fe110704d2fc2a6f11e7a95d115b868f05e5b99415ff91a5113353e8",
+      "subset_sha256": "0a9d773e7a9d8307a3d57d06f278ed613a868f6483a4c9ffa45625cbd0c113a1",
+      "source_csv_bytes": 4469451,
+      "compressed_bytes": 157193,
+      "subset_rows": 8066,
+      "subset_bytes": 695174
+    },
+    {
+      "station_id": 1056,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1056.csv",
+      "full_member_sha256": "a5d6c9013b9d2e1e843151abd27515044bcb0e311baf413b690663da63e4c98c",
+      "subset_sha256": "ad85d3d1c98c3be8590624f14e00c785321cc4084fab822ccd427b4c8a7205ff",
+      "source_csv_bytes": 3164322,
+      "compressed_bytes": 146188,
+      "subset_rows": 8066,
+      "subset_bytes": 573518
+    },
+    {
+      "station_id": 1058,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1058.csv",
+      "full_member_sha256": "ecb40a200c8031df0e2e17d1546822ffbe9f7f022e0d40d76d1aafe19c37e22b",
+      "subset_sha256": "d5ee3003170b75b273954f3138074682c85b37f77c1f14a5f4bedbeea2043a1a",
+      "source_csv_bytes": 3627000,
+      "compressed_bytes": 151961,
+      "subset_rows": 8066,
+      "subset_bytes": 535973
+    },
+    {
+      "station_id": 1060,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1060.csv",
+      "full_member_sha256": "6346771ea58e0b5d766fb5264111661e81240432b27c1d15e1b436aa2fb4abc9",
+      "subset_sha256": "983d9f661ae17a939dfcbc8cfc62050f7e47a0e12b19ee784f6ac912e0d1d5c5",
+      "source_csv_bytes": 3780893,
+      "compressed_bytes": 148723,
+      "subset_rows": 8066,
+      "subset_bytes": 587326
+    },
+    {
+      "station_id": 1062,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1062.csv",
+      "full_member_sha256": "391e4653147937b49dcb992621a48c3bbd386595fb2db65fb67c67726ad3f792",
+      "subset_sha256": "dcf41cb32d6b8d205d643695668c4f40ef610b6c62990e31379ee0110fd3468a",
+      "source_csv_bytes": 3105949,
+      "compressed_bytes": 146050,
+      "subset_rows": 8066,
+      "subset_bytes": 535527
+    },
+    {
+      "station_id": 1063,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1063.csv",
+      "full_member_sha256": "189a3fa62a20f0bfb0c5c2f516a1e9b117f3d6a6c01312101b5f7037bfb82710",
+      "subset_sha256": "ec98e9e7b93bb7c55b6392da735ee160a52f9f6834e127191dd3e43cbddc36b1",
+      "source_csv_bytes": 2586777,
+      "compressed_bytes": 136888,
+      "subset_rows": 8066,
+      "subset_bytes": 403387
+    },
+    {
+      "station_id": 1064,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1064.csv",
+      "full_member_sha256": "fb318bfeb5e4ac7aff0c2f9bcdff9c7bb628f5533d4c0a251f72ab9187a99991",
+      "subset_sha256": "386890db28fcc516168a7b69c141c5c0033559ba8792893ed76e47323aa1a457",
+      "source_csv_bytes": 3032945,
+      "compressed_bytes": 145498,
+      "subset_rows": 8066,
+      "subset_bytes": 547563
+    },
+    {
+      "station_id": 1065,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1065.csv",
+      "full_member_sha256": "b882eef026da983942fa58a61941d0854d33340ea8317f98e660edb180821a26",
+      "subset_sha256": "60b47871bcab45461377fa8ca344edff0b2434cc79062c2f05a06ea79f922296",
+      "source_csv_bytes": 2724957,
+      "compressed_bytes": 141806,
+      "subset_rows": 8066,
+      "subset_bytes": 416707
+    },
+    {
+      "station_id": 1066,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1066.csv",
+      "full_member_sha256": "00bea7d2fe8fbdcc4975db370b783d1d0c843ab7e1e174896b0df5a9e7b6e4b7",
+      "subset_sha256": "402175d0f0b43fd52b59e9d361556b6b64fa7f18b19bf5efaa9057d02ac11096",
+      "source_csv_bytes": 3734175,
+      "compressed_bytes": 151417,
+      "subset_rows": 8066,
+      "subset_bytes": 562356
+    },
+    {
+      "station_id": 1068,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1068.csv",
+      "full_member_sha256": "96e1d092c5eef81554794b5b6b131721d30b73eded57c3004fe9a0e17319f693",
+      "subset_sha256": "cd1814077f30f586c6842b566ab2a5469e2fd445ad9278e4bcbbcd6e0decbe85",
+      "source_csv_bytes": 2373177,
+      "compressed_bytes": 135840,
+      "subset_rows": 8066,
+      "subset_bytes": 411453
+    },
+    {
+      "station_id": 1074,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1074.csv",
+      "full_member_sha256": "e6033db5674948fb1aa683315868b12481cd747f8a00ace274d8c07610446a38",
+      "subset_sha256": "0db8ce0672da167ccb32ef8495aefb1db67e16265565dc62249b9052d494aeaa",
+      "source_csv_bytes": 2647624,
+      "compressed_bytes": 144683,
+      "subset_rows": 8066,
+      "subset_bytes": 463773
+    },
+    {
+      "station_id": 1088,
+      "archive_member": "UrbanEVDataset/20220901-20230228_station-raw/charge_5min/1088.csv",
+      "full_member_sha256": "a1e2194b5c8272beb78a4d461d2509099ca30cf78a3bbd9ed601e6015209411f",
+      "subset_sha256": "f35148b14e72d55c6af036f00ee854d54c68b245f878f2bae8b62eb2b2a68246",
+      "source_csv_bytes": 2304861,
+      "compressed_bytes": 137797,
+      "subset_rows": 8066,
+      "subset_bytes": 395321
+    }
+  ],
+  "range_requests": [
+    {
+      "start": 646852261,
+      "end": 647305165,
+      "status": 206,
+      "content_range": "bytes 646852261-647305165/647305188"
+    },
+    {
+      "start": 599276181,
+      "end": 599296187,
+      "status": 206,
+      "content_range": "bytes 599276181-599296187/647305188"
+    },
+    {
+      "start": 579072531,
+      "end": 579123850,
+      "status": 206,
+      "content_range": "bytes 579072531-579123850/647305188"
+    },
+    {
+      "start": 326811951,
+      "end": 326967714,
+      "status": 206,
+      "content_range": "bytes 326811951-326967714/647305188"
+    },
+    {
+      "start": 327120009,
+      "end": 327262576,
+      "status": 206,
+      "content_range": "bytes 327120009-327262576/647305188"
+    },
+    {
+      "start": 328775751,
+      "end": 328927900,
+      "status": 206,
+      "content_range": "bytes 328775751-328927900/647305188"
+    },
+    {
+      "start": 326967268,
+      "end": 327120455,
+      "status": 206,
+      "content_range": "bytes 326967268-327120455/647305188"
+    },
+    {
+      "start": 330107075,
+      "end": 330262926,
+      "status": 206,
+      "content_range": "bytes 330107075-330262926/647305188"
+    },
+    {
+      "start": 328927454,
+      "end": 329077357,
+      "status": 206,
+      "content_range": "bytes 328927454-329077357/647305188"
+    },
+    {
+      "start": 329076911,
+      "end": 329226823,
+      "status": 206,
+      "content_range": "bytes 329076911-329226823/647305188"
+    },
+    {
+      "start": 330949200,
+      "end": 331103090,
+      "status": 206,
+      "content_range": "bytes 330949200-331103090/647305188"
+    },
+    {
+      "start": 331804458,
+      "end": 331956072,
+      "status": 206,
+      "content_range": "bytes 331804458-331956072/647305188"
+    },
+    {
+      "start": 331656070,
+      "end": 331804904,
+      "status": 206,
+      "content_range": "bytes 331656070-331804904/647305188"
+    },
+    {
+      "start": 332517834,
+      "end": 332697043,
+      "status": 206,
+      "content_range": "bytes 332517834-332697043/647305188"
+    },
+    {
+      "start": 329378615,
+      "end": 329527365,
+      "status": 206,
+      "content_range": "bytes 329378615-329527365/647305188"
+    },
+    {
+      "start": 333621390,
+      "end": 333771862,
+      "status": 206,
+      "content_range": "bytes 333621390-333771862/647305188"
+    },
+    {
+      "start": 335210671,
+      "end": 335368405,
+      "status": 206,
+      "content_range": "bytes 335210671-335368405/647305188"
+    },
+    {
+      "start": 334430687,
+      "end": 334583177,
+      "status": 206,
+      "content_range": "bytes 334430687-334583177/647305188"
+    },
+    {
+      "start": 335496326,
+      "end": 335643055,
+      "status": 206,
+      "content_range": "bytes 335496326-335643055/647305188"
+    },
+    {
+      "start": 329226377,
+      "end": 329379061,
+      "status": 206,
+      "content_range": "bytes 329226377-329379061/647305188"
+    },
+    {
+      "start": 336752888,
+      "end": 336898927,
+      "status": 206,
+      "content_range": "bytes 336752888-336898927/647305188"
+    },
+    {
+      "start": 336469760,
+      "end": 336616351,
+      "status": 206,
+      "content_range": "bytes 336469760-336616351/647305188"
+    },
+    {
+      "start": 335850616,
+      "end": 336003118,
+      "status": 206,
+      "content_range": "bytes 335850616-336003118/647305188"
+    },
+    {
+      "start": 337040382,
+      "end": 337192340,
+      "status": 206,
+      "content_range": "bytes 337040382-337192340/647305188"
+    },
+    {
+      "start": 336615905,
+      "end": 336753334,
+      "status": 206,
+      "content_range": "bytes 336615905-336753334/647305188"
+    },
+    {
+      "start": 336151521,
+      "end": 336300785,
+      "status": 206,
+      "content_range": "bytes 336151521-336300785/647305188"
+    },
+    {
+      "start": 337320914,
+      "end": 337457295,
+      "status": 206,
+      "content_range": "bytes 337320914-337457295/647305188"
+    },
+    {
+      "start": 336898481,
+      "end": 337040828,
+      "status": 206,
+      "content_range": "bytes 336898481-337040828/647305188"
+    },
+    {
+      "start": 333153436,
+      "end": 333304836,
+      "status": 206,
+      "content_range": "bytes 333153436-333304836/647305188"
+    },
+    {
+      "start": 334919843,
+      "end": 335071519,
+      "status": 206,
+      "content_range": "bytes 334919843-335071519/647305188"
+    },
+    {
+      "start": 340433409,
+      "end": 340571747,
+      "status": 206,
+      "content_range": "bytes 340433409-340571747/647305188"
+    },
+    {
+      "start": 332227962,
+      "end": 332389913,
+      "status": 206,
+      "content_range": "bytes 332227962-332389913/647305188"
+    },
+    {
+      "start": 338218139,
+      "end": 338363363,
+      "status": 206,
+      "content_range": "bytes 338218139-338363363/647305188"
+    }
+  ],
+  "pilot_period_selection": {
+    "start": "2022-12-10",
+    "end_inclusive": "2023-01-06",
+    "criterion": "Data completeness and P1 numeric checks across all 30 stations, with 14 complete training days followed by 14 complete evaluation days.",
+    "selected_using_data_quality_checks": true,
+    "method_performance_used_for_period_selection": false,
+    "evaluation_values_used_for_priority_selection": false,
+    "seasonal_representativeness_claimed": false
+  }
+}

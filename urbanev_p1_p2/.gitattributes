@@ -1,0 +1,3 @@
+# Keep code/documentation portable and preserve source CSV checksums.
+* text=auto eol=lf
+*.csv -text

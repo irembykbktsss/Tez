@@ -1,0 +1,12 @@
+{
+  "active_start": "2022-12-10",
+  "active_end_inclusive": "2023-01-06",
+  "training_end_inclusive": "2022-12-23",
+  "reserved_evaluation_start": "2022-12-24",
+  "raw_station_files": 30,
+  "sample_hashes_valid": true,
+  "guard_rows_excluded_by_audit": true,
+  "tests_passed": 14,
+  "p3_p5_experiments_run": false,
+  "github_uploaded": false
+}

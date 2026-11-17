@@ -1,0 +1,127 @@
+$ python src/validate_p1.py
+{
+  "sample_stations": 30,
+  "training_eligible_stations": 30,
+  "included_station_ids": [
+    1001,
+    1002,
+    1003,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1022,
+    1027,
+    1031,
+    1032,
+    1035,
+    1037,
+    1041,
+    1044,
+    1049,
+    1052,
+    1054,
+    1056,
+    1058,
+    1060,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1068,
+    1074,
+    1088
+  ],
+  "excluded_station_ids": [],
+  "audited_days": 28,
+  "expected_rows": 241920,
+  "observed_rows": 241920,
+  "missing_slots": 0,
+  "invalid_rows": 0,
+  "station_days": 840,
+  "valid_station_days": 840,
+  "common_train_dates": [
+    "2022-12-10",
+    "2022-12-11",
+    "2022-12-12",
+    "2022-12-13",
+    "2022-12-14",
+    "2022-12-15",
+    "2022-12-16",
+    "2022-12-17",
+    "2022-12-18",
+    "2022-12-19",
+    "2022-12-20",
+    "2022-12-21",
+    "2022-12-22",
+    "2022-12-23"
+  ],
+  "reserved_common_test_dates": [
+    "2022-12-24",
+    "2022-12-25",
+    "2022-12-26",
+    "2022-12-27",
+    "2022-12-28",
+    "2022-12-29",
+    "2022-12-30",
+    "2022-12-31",
+    "2023-01-01",
+    "2023-01-02",
+    "2023-01-03",
+    "2023-01-04",
+    "2023-01-05",
+    "2023-01-06"
+  ],
+  "common_train_days": 14,
+  "reserved_common_test_days": 14,
+  "training_panel_rows": 120960,
+  "training_total_device_hours": 25065.583333333332,
+  "all_sample_observed_zero_duration_fraction": 0.3455109126984127,
+  "inclusion_threshold_training_days": 10,
+  "no_imputation": true,
+  "test_values_used_for_selection": false,
+  "outage_experiments_run": false,
+  "gate_pass": true,
+  "gate_definition": "At least 20 training-eligible stations and 7 common complete days in each predeclared period; test validity is a feasibility gate only, not a station selector."
+}
+
+$ python src/control_p2.py
+{
+  "stations_tested": 30,
+  "training_days_per_station": 14,
+  "common_training_end": "2022-12-23T23:55:00",
+  "identical_full_ranking": true,
+  "exact_integer_unit_sums_equal": true,
+  "max_float_difference_hours": 4.547473508864641e-13,
+  "total_training_service_device_hours": 25065.583333333336,
+  "top3_total_use_control": [
+    1037,
+    1035,
+    1022
+  ],
+  "p3_p4_real_data_experiments_run": false,
+  "synthetic_examples_are_empirical_results": false
+}
+
+$ python -m unittest discover -s tests -v
+test_30_minute_repair_still_loses_service (test_model.ModelTests.test_30_minute_repair_still_loses_service) ... ok
+test_additive_totals_and_ranks_are_preserved (test_model.ModelTests.test_additive_totals_and_ranks_are_preserved) ... ok
+test_capacity_never_exceeds_available (test_model.ModelTests.test_capacity_never_exceeds_available) ... ok
+test_constant_profiles_give_equal_scores (test_model.ModelTests.test_constant_profiles_give_equal_scores) ... ok
+test_deterministic_ties (test_model.ModelTests.test_deterministic_ties) ... ok
+test_incomplete_day_rejected (test_model.ModelTests.test_incomplete_day_rejected) ... ok
+test_missing_is_not_zero (test_model.ModelTests.test_missing_is_not_zero) ... ok
+test_temporal_capacity_aggregation_can_hide_shortfall (test_model.ModelTests.test_temporal_capacity_aggregation_can_hide_shortfall) ... ok
+test_time_localized_use_can_change_order (test_model.ModelTests.test_time_localized_use_can_change_order) ... ok
+test_uniform_periodic_start_linear_case_is_invariant (test_model.ModelTests.test_uniform_periodic_start_linear_case_is_invariant) ... ok
+test_window_outside_data_rejected (test_model.ModelTests.test_window_outside_data_rejected) ... ok
+test_missing_cell_is_not_valid_zero (test_p1.QualityTests.test_missing_cell_is_not_valid_zero) ... ok
+test_missing_timestamp_is_distinct_from_missing_cell (test_p1.QualityTests.test_missing_timestamp_is_distinct_from_missing_cell) ... ok
+test_real_zero_remains_valid (test_p1.QualityTests.test_real_zero_remains_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.195s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "stations_tested": 30,
+  "training_days_per_station": 14,
+  "common_training_end": "2022-12-23T23:55:00",
+  "identical_full_ranking": true,
+  "exact_integer_unit_sums_equal": true,
+  "max_float_difference_hours": 4.547473508864641e-13,
+  "total_training_service_device_hours": 25065.583333333336,
+  "top3_total_use_control": [
+    1037,
+    1035,
+    1022
+  ],
+  "p3_p4_real_data_experiments_run": false,
+  "synthetic_examples_are_empirical_results": false
+}
