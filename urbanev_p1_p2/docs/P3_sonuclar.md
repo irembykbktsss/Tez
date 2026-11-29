@@ -8,7 +8,7 @@ Pilot, zamansal çözünürlüğün katkısının koşula bağlı olduğunu gös
 
 30 istasyon, üç hızlı onarım önceliği, 120/30 dakikalık onarım, 1/2/3 km mesafe ve ρ = 0/0,5/1 aktarım payı kullanılmıştır. Üç başlangıç rejimi ve sıfır süreli üç istasyonu dışlayan ek örneklemle 54 koşul, altı yöntem için çalıştırılmıştır. Bu koşullar bağımsız istatistiksel tekrar değildir. P4–P5 kapsamı genişletilmemiştir.
 
-P1–P2 yeniden üretimi, sınırlı P3, protokol, seçilen istasyon listeleri ve sonuç dosyaları hazırdır. GitHub Actions dosyası yerel depoda köke taşınmıştır. Ancak değişikliklerin GitHub’a gönderilmesi ve başarılı uzak çalışma bağlantısının alınması tamamlanmamıştır; bu teslimin açık kalan maddesidir.
+P1–P2 yeniden üretimi, sınırlı P3, protokol, seçilen istasyon listeleri ve sonuç dosyaları GitHub'daki `d6879eb962513047f61e143c83f7e206f8839778` commit'inde kontrol edilmiştir. 29 Kasım 2026 denetiminde kök iş akışı dosyasının yüklenmediği ve eski dosyanın proje alt klasöründe kaldığı görülmüştür. GitHub API o anda sıfır tanınan iş akışı ve sıfır çalışma döndürmüştür. Düzeltme paketi kök iş akışını ve README dosyasını içerir. Bu dosyaların yüklenmesi, eski alt klasör iş akışının silinmesi ve son commit için başarılı Actions bağlantısının alınması teslimin açık kalan adımlarıdır. Buradaki durum kaydı belirtilen commit'e aittir; sonraki yüklemenin sonucu Actions üzerinden ayrıca doğrulanmalıdır.
 
 ## Ana koşuldaki sonuçlar
 
@@ -92,14 +92,14 @@ Döngüsel kapatma yalnız negatif kontroldedir. Ampirik değerlendirmede dönem
 | --- | --- |
 | P1 verisi ve üç sıfır süreli istasyon | Mevcut 30 istasyon korunarak P1–P2 yeniden çalıştırıldı. Ayrı 27 istasyon duyarlılığı kaydedildi. |
 | Matematiksel model ve negatif kontrol | Önlenebilir 30–120 dakika kaybı, kapasite sınırı ve sınır etkisi tanımlandı; kontroller geçti. |
-| GitHub Actions klasör düzeltmesi | İş akışı depo kökünde; iki iş de urbanev_p1_p2 içinde çalışıyor. README güncellendi. |
-| Gerçek GitHub çalışma bağlantısı | Bekliyor. Bu ortamdan doğrulanmış yazma oturumu bulunmadığı için yeni commit gönderilmedi; başarılı Actions URL’si yok. |
+| GitHub Actions klasör düzeltmesi | Düzeltme dosyası hazır: kök `.github/workflows/reproduce.yml`, iki iş için `urbanev_p1_p2` çalışma klasörü. İncelenen commit'te kök dosya eksikti; düzeltmenin yüklenmesi ve eski iç iş akışının silinmesi gerekiyor. |
+| Gerçek GitHub çalışma bağlantısı | İncelenen commit için henüz yok. Kod GitHub'da mevcut; kök düzeltmesinden sonra son commit'in `p1-p2` ve `p3` işleri başarılı olmalı, gerçek çalışma URL'si ve aynı çalışmanın commit kimliği paylaşılmalıdır. |
 | Kısa protokol ve sınırlı pilot | Parametreler, tohumlar, dışlamalar ve seçim listeleri kaydedildi. 54 koşul × 6 yöntem çalıştırıldı. |
 | Temel karşılaştırmalar ve rapor | Toplam kullanım, cihaz sayısı ve sabit rastgele referanslar; gün bloklu karşılaştırmalar ve Excel sunuldu. |
 
 Önceden üretilmiş çıktılar bulunmayan ayrı bir klasörde dört komut tamamlanmıştır: run.py, verify_reference.py p1p2, run_p3.py ve verify_reference.py p3. P1–P2’nin 14 testi ile P3’ün 14 ek testi başarılıdır. Her aşamanın 10 referans dosyası yeniden hesaplanan çıktılarla eşleşmiştir. Bu yerel kanıt, uzak GitHub Actions çalışması yerine geçmez.
 
-Çalışma Python 3.12.14, NumPy 2.3.5 ve pandas 2.2.3 ile Linux ortamında doğrulanmıştır. P3 için Windows üzerinde bu teslim kapsamında çalıştırma kanıtı yoktur. Yeni kod, veri hazırlama adımları, parametreler, referans çıktıları ve kullanım yönergesi güncelleme paketindedir.
+Önceki Linux doğrulamasına ek olarak, GitHub'a yüklenen P3 çalışma kaydı Windows 11 / Python 3.12.10 ortamını göstermektedir. GitHub'dan indirilen güncel kod, üretilmiş çıktılar silinerek ayrı bir Linux klasöründe yeniden çalıştırılmıştır. P1–P2'nin 14 testi, P3'ün 14 testi ve toplam 20 referans dosyası karşılaştırması başarılıdır. Ortam bilgileri ve satır sonları işletim sistemleri arasında farklı olabilir; bilimsel sonuçların eşleşmesi ayrı doğrulanmıştır.
 
 ## Sonuçların sınırları ve sonraki karar
 
@@ -109,4 +109,4 @@ duration gerçek kullanıcı enerji ihtiyacını değil, türetilmiş hizmeti g�
 
 Öneri, tez katkısını “5 dakikalık veri her zaman daha iyidir” iddiasına dayandırmamaktır. Bu pilot, aktarım kapasitesinin eşzamanlılığı ve kesinti saatinin çözünürlük ihtiyacını değiştirebildiğine ilişkin sınırlı kanıt sunmaktadır. Eşit skor kuralının etkisi ayrıca önemlidir. P4–P5 kapsamı, bu bulgular ve uzak yeniden üretim kaydı danışman tarafından değerlendirildikten sonra belirlenmelidir.
 
-Veri: UrbanEV, https://doi.org/10.5061/dryad.np5hqc04z. Depo: https://github.com/irembykbktsss/Tez. Başlangıç commit’i 294dbc99a7a078f89e324cea262021f0a17eff79; bu kimlik yeni P3 değişikliklerinin commit’i değildir. Sayısal kaynaklar outputs/p3 altındaki CSV ve JSON dosyalarıdır.
+Veri: UrbanEV, https://doi.org/10.5061/dryad.np5hqc04z. Depo: https://github.com/irembykbktsss/Tez. İncelenen P3 commit'i `d6879eb962513047f61e143c83f7e206f8839778`'dir. Düzeltme sonrası başarılı GitHub Actions çalışmasının kimliği bu eski inceleme kimliğinden ayrı kaydedilmelidir. Sayısal kaynaklar outputs/p3 altındaki CSV ve JSON dosyalarıdır.

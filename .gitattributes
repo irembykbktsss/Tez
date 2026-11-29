@@ -1,0 +1,4 @@
+# Stable text bytes across Windows and Linux for protocol/configuration hashes.
+* text=auto eol=lf
+# Preserve the original source bytes checked against the supplied SHA-256 manifest.
+urbanev_p1_p2/data/** -text

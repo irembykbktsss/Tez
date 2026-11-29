@@ -42,7 +42,7 @@ python3.12 -m venv .venv
 .venv/bin/python verify_reference.py p3
 ```
 
-NumPy 2.3.5 ve pandas 2.2.3 sabitlenmiştir. İlk paket kurulumu internet gerektirir. Veri pakette olduğundan normal deney yeniden indirme yapmaz. P1–P2 için önceki Windows 11 / Python 3.12.10 çalıştırma kanıtları `verification/windows/` içindedir. Bu kayıtlar yeni P3'ün Windows'ta çalıştırıldığının kanıtı değildir. Yeni P3 Python 3.12.14, NumPy 2.3.5 ve pandas 2.2.3 ile Linux ortamında doğrulanmıştır.
+NumPy 2.3.5 ve pandas 2.2.3 sabitlenmiştir. İlk paket kurulumu internet gerektirir. Veri pakette olduğundan normal deney yeniden indirme yapmaz. P1–P2 için önceki Windows çalıştırma kayıtları `verification/windows/` içindedir. 29 Kasım 2026'da incelenen `d6879eb962513047f61e143c83f7e206f8839778` commit'inin `outputs/p3/run_metadata.json` dosyası Windows 11 / Python 3.12.10 ortamını kaydeder. GitHub'dan indirilen aynı kod, üretilmiş çıktılar silinerek ayrı bir Linux klasöründe yeniden çalıştırılmış; toplam 28 test ve 20 referans dosyası karşılaştırması başarılı olmuştur. Bu yerel doğrulamalar, GitHub Actions üzerinde başarılı çalışma kaydı yerine geçmez.
 
 ## GitHub Actions
 

@@ -1,0 +1,72 @@
+name: Reproduce UrbanEV pilot
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  p1-p2:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: urbanev_p1_p2
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: urbanev_p1_p2/requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Remove previously generated calculation outputs
+        run: python -c "import shutil; shutil.rmtree('outputs', ignore_errors=True)"
+      - name: Reproduce P1 and P2 and run the 14 control tests
+        run: python run.py
+      - name: Compare P1 and P2 with delivered reference
+        run: python verify_reference.py p1p2
+      - name: Save P1 and P2 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p1-p2-evidence
+          path: |
+            urbanev_p1_p2/outputs/*.csv
+            urbanev_p1_p2/outputs/*.json
+            urbanev_p1_p2/outputs/*.txt
+
+  p3:
+    needs: p1-p2
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: urbanev_p1_p2
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: urbanev_p1_p2/requirements.txt
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Remove previously generated P3 outputs
+        run: python -c "import shutil; shutil.rmtree('outputs/p3', ignore_errors=True)"
+      - name: Run P3 controls and limited pilot
+        run: python run_p3.py
+      - name: Compare P3 with delivered reference
+        run: python verify_reference.py p3
+      - name: Save P3 results and provenance
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: p3-evidence
+          path: |
+            urbanev_p1_p2/outputs/p3/
+            urbanev_p1_p2/config/p3_pilot.json
+            urbanev_p1_p2/docs/
