@@ -1,30 +1,28 @@
-# GitHub elle yükleme ve teslim kontrolü
+# GitHub yeniden üretim doğrulaması
 
-Tam proje paketini GitHub’a yüklemek için [depo kökündeki README](../../README.md) içindeki üç adım izlenmelidir. Dosya sayısı sınırı nedeniyle kod ve veriler, hesap çıktıları, ardından kök dosyaları ayrı yüklenir. Bütün adımlar aynı dalda tamamlanır.
+29 Kasım 2026 tarihinde aşağıdaki çalışma GitHub üzerinden kontrol edilmiştir.
 
-## Yükleme sonrasında
+- Depo: [irembykbktsss/Tez](https://github.com/irembykbktsss/Tez)
+- Commit: [`9fcb05fd649234d5d0014ea357defdc27781cc4d`](https://github.com/irembykbktsss/Tez/commit/9fcb05fd649234d5d0014ea357defdc27781cc4d)
+- İş akışı: `Reproduce UrbanEV pilot`
+- Başarılı çalışma: [46308640370](https://github.com/irembykbktsss/Tez/actions/runs/46308640370)
+- İş akışı yolu: depo kökündeki `.github/workflows/reproduce.yml`
+- Komutların çalışma klasörü: `urbanev_p1_p2`
 
-1. Kök `README.md` ile `urbanev_p1_p2` klasörü yan yana bulunmalıdır. Depo içinde ek bir `Tez` üst klasörü oluşturulmamalıdır.
-2. İş akışı **`.github/workflows/reproduce.yml`** yolunda bulunmalıdır.
-3. Eski **`urbanev_p1_p2/.github/workflows/reproduce.yml`** dosyası hâlâ varsa yalnız bu dosya GitHub’dan silinmelidir. Yeni dosya yüklemek eski konumdakini silmez.
-4. `urbanev_p1_p2/data/raw` altında 30 istasyon dosyası, `data/metadata` altında beş kaynak dosyası bulunmalıdır.
-5. `urbanev_p1_p2/reference/p1p2` ve `reference/p3` klasörlerinde ayrı ayrı 10 referans dosyası bulunmalıdır.
-6. **Actions → Reproduce UrbanEV pilot** altında bütün yüklemeler tamamlandıktan sonraki son commit’e ait çalışma açılmalıdır.
+## Doğrulanan sonuçlar
 
-## Beklenen iş sonuçları
+| İş | Kapsam | Sonuç |
+| --- | --- | --- |
+| `p1-p2` | P1–P2 hesaplarının yeniden üretilmesi, 14 test, 10 referans dosyası karşılaştırması | Başarılı |
+| `p3` | 14 ek test, 54 koşulda sınırlı P3, 10 referans dosyası karşılaştırması | Başarılı |
+| Çıktı arşivleri | `p1-p2-evidence`, `p3-evidence` | Oluşturulmuş |
 
-- `p1-p2`: veri doğrulama, P2 hesabı, 14 test ve 10 referans karşılaştırması başarılı.
-- `p3`: ilk işin ardından 14 ek test, sınırlı P3 hesabı ve 10 referans karşılaştırması başarılı.
-- `p1-p2-evidence` ve `p3-evidence` adlı çalışma çıktıları indirilebilir.
+GitHub API üzerinden her iki işin tamamlandığı, bütün adımların başarılı olduğu ve sonuç arşivlerinin mevcut olduğu doğrulanmıştır. Eski `urbanev_p1_p2/.github/workflows/reproduce.yml` yolu bu sürümde kaldırılmıştır.
 
-İşler başlamazsa önce depo kökündeki dosya yolu ve Actions sayfasındaki durum kontrol edilir. İşler başarısızsa ilgili adımın hata kaydı incelenir; yalnız yerel testlerin başarılı olması uzak çalışmanın tamamlandığı anlamına gelmez.
+Python kaynak kodu, veri, deney yapılandırması ve referans sonuçlar, daha önce temiz bir klasörde yeniden çalıştırılan P3 sürümüyle aynıdır. Bu commit'teki değişiklikler kök iş akışı yerleşimi ve açıklama dosyalarıyla ilgilidir.
 
-## Danışmana iletilecek kanıt
+## Danışmana iletilebilecek doğrulama bilgisi
 
-İki iş de başarılı olduğunda çalışma sayfasının gerçek bağlantısı ile aynı çalışmanın tam commit kimliği kopyalanmalıdır. Önceki P1–P2 commit kimliği yeni P3 tesliminin kimliği olarak kullanılmamalıdır.
+GitHub Actions üzerinde P1–P2 hesapları ve 14 kontrol testi, sınırlı P3 deneyi ve 14 ek kontrol testi başarıyla tamamlanmıştır. Her iki aşamadaki toplam 20 referans dosyası yeniden hesaplanan sonuçlarla eşleşmiştir. Başarılı çalışmanın bağlantısı ve aynı çalışmanın tam commit kimliği yukarıda verilmiştir.
 
-Doğrulama tamamlandıktan sonra kullanılabilecek cümle:
-
-“GitHub Actions üzerinde P1–P2 hesapları ve 14 kontrol testi, P3’ün 14 ek testi ve her iki aşamanın referans sonuç karşılaştırmaları başarıyla tamamlandı. Başarılı iş akışı bağlantısı ve aynı çalışmanın commit kimliği aşağıda paylaşılmıştır.”
-
-Bu cümlenin altına gerçek URL ve tam commit kimliği eklenir. Bu dosya başarılı bir uzak çalışmanın gerçekleştiğini iddia etmez; yükleme ve doğrulama adımlarını açıklar.
+Bu kayıt belirtilen commit'e aittir. Daha sonraki değişikliklerin durumu kendi Actions çalışması üzerinden doğrulanmalıdır. Kodun yeniden üretilebilmesi, pilotun bilimsel sonuçlarının bütün yıl veya bütün şarj ağları için geçerli olduğunu göstermez.

@@ -10,7 +10,7 @@ Yazar arşivindeki statik dosyaları eşleşen 1.085 aday arasından, 1001 istas
 
 ## Windows ve VS Code
 
-Tam proje ZIP'ini çıkarın veya GitHub deposundan indirin. VS Code'da `Tez/urbanev_p1_p2` klasörünü açın. Bu paket ham örnek verileri de içerir; elle yükleme için Git komutları gerekmez. GitHub'a dosyaları aktarırken [depo kökündeki README](../README.md) içindeki üç yükleme adımını izleyin. Kaynak CSV'leri düzenlemeyin veya Excel'de yeniden kaydetmeyin. PowerShell'de ilk kurulum:
+Projeyi indirdikten sonra VS Code'da `Tez/urbanev_p1_p2` klasörünü açın. Ham örnek veriler projede mevcuttur. Kaynak CSV'leri düzenlemeyin veya Excel'de yeniden kaydetmeyin. PowerShell'de ilk kurulum:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -44,15 +44,18 @@ python3.12 -m venv .venv
 
 NumPy 2.3.5 ve pandas 2.2.3 sabitlenmiştir. İlk paket kurulumu internet gerektirir. Veri pakette olduğundan normal deney yeniden indirme yapmaz. P1–P2 için önceki Windows çalıştırma kayıtları `verification/windows/` içindedir. 29 Kasım 2026'da incelenen `d6879eb962513047f61e143c83f7e206f8839778` commit'inin `outputs/p3/run_metadata.json` dosyası Windows 11 / Python 3.12.10 ortamını kaydeder. GitHub'dan indirilen aynı kod, üretilmiş çıktılar silinerek ayrı bir Linux klasöründe yeniden çalıştırılmış; toplam 28 test ve 20 referans dosyası karşılaştırması başarılı olmuştur. Bu yerel doğrulamalar, GitHub Actions üzerinde başarılı çalışma kaydı yerine geçmez.
 
-## GitHub Actions
+## GitHub Actions ile yeniden üretim
 
-Depo adresi: https://github.com/irembykbktsss/Tez
+İş akışı depo kökündeki `.github/workflows/reproduce.yml` dosyasında tanımlıdır. `push`, `pull_request` ve elle başlatma desteklenir. Hesaplamalar `urbanev_p1_p2` çalışma klasöründe yürütülür; mevcut hesaplama çıktıları temizlenerek yeniden üretilir.
 
-İş akışı dosyası **depo kökündeki** `.github/workflows/reproduce.yml` konumundadır. Komutlar `defaults.run.working-directory: urbanev_p1_p2` ile proje alt klasöründe çalışır. Paket, iç içe `.github` klasöründeki eski iş akışını içermez. Mevcut GitHub deposunda `urbanev_p1_p2/.github/workflows/reproduce.yml` varsa elle silinmelidir; dosya yüklemek eski yolu kendiliğinden kaldırmaz. `push`, `pull_request` ve elle başlatma desteklenir.
+| İş | Doğrulanan kapsam |
+| --- | --- |
+| `p1-p2` | P1–P2 hesapları, 14 kontrol testi ve 10 referans dosyası karşılaştırması |
+| `p3` | İlk işin ardından 14 ek test, sınırlı P3 deneyi ve 10 referans dosyası karşılaştırması |
 
-İlk iş P1–P2'yi, 14 testi ve referans karşılaştırmasını çalıştırır. Başarıdan sonra P3 işi 14 ek testi, 54 koşullu sınırlı pilotu ve referans karşılaştırmasını çalıştırır. Çıktılar Actions artifacts olarak kaydedilir. `p1-p2` ve `p3` işlerinin ikisinin de başarılı olması beklenir.
+**Doğrulanmış çalışma:** [GitHub Actions — başarılı](https://github.com/irembykbktsss/Tez/actions/runs/46308640370). Bu çalışma `9fcb05fd649234d5d0014ea357defdc27781cc4d` commit'ine aittir; `p1-p2` ve `p3` işleri başarıyla tamamlanmıştır. `p1-p2-evidence` ve `p3-evidence` adlı sonuç arşivleri çalışma sayfasında bulunmaktadır.
 
-Bu paketin yerel hesapları ve kontrol testleri doğrulanmıştır. Uzak çalışma durumu, elle yükleme tamamlandıktan sonra Actions sayfasından kontrol edilir. Son commit'e ait `p1-p2` ve `p3` işleri başarılı olduğunda gerçek çalışma URL'si ile aynı çalışmanın tam commit kimliği paylaşılmalıdır. Yerel test başarısı, uzak GitHub başarı kaydının yerine geçmez. Yükleme adımları, dosya konumları ve 100 dosya sınırına uygun gruplar [ana README](../README.md) içindedir.
+Bu kayıt belirtilen sürümün yeniden üretim kanıtıdır. Sonraki değişiklikler için ilgili commit'in Actions sonucu ayrıca kontrol edilir. Ayrıntılar [GitHub doğrulama kaydında](docs/GitHub_teslim_kontrolu.md) verilmiştir.
 
 ## Parametreler ve protokol
 
