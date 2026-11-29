@@ -1,0 +1,13 @@
+{
+  "periodic_no_transfer_equal_scores_pass": true,
+  "periodic_no_transfer_identical_full_ranking": true,
+  "finite_boundary_decomposition_pass": true,
+  "periodic_max_error_device_hours": 3.5704772471945034e-13,
+  "finite_decomposition_max_error_device_hours": 3.9612757518625585e-13,
+  "finite_no_transfer_identical_full_ranking": true,
+  "finite_start_count": 4009,
+  "periodic_control_start_count": 4032,
+  "periodic_control_used_for_empirical_performance": false,
+  "tolerance_device_hours": 1e-09,
+  "rho_zero_radius_invariance_pass": true
+}

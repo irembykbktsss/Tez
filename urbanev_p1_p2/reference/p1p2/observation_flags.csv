@@ -1,0 +1,4 @@
+station_id,valid_rows,duration_zero_rows,busy_positive_duration_zero_rows,busy_values,idle_values,interpretation
+1063,8064,8064,10,"0,1","0,1",Kayitli sure tum donemde sifir. Gercek talep yoklugu veya calisir cihaz kaniti degildir; kullanim azligi nedeniyle dislanmadi.
+1068,8064,8064,8064,12,0,Kayitli sure tum donemde sifir. Gercek talep yoklugu veya calisir cihaz kaniti degildir; kullanim azligi nedeniyle dislanmadi.
+1088,8064,8064,8064,"2,3,4,6,8","0,2,4,5,6",Kayitli sure tum donemde sifir. Gercek talep yoklugu veya calisir cihaz kaniti degildir; kullanim azligi nedeniyle dislanmadi.

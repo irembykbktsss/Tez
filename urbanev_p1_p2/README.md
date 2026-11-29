@@ -1,146 +1,110 @@
-# UrbanEV P1 ve P2 pilot çalışması
+# UrbanEV P1 P2 ve sınırlı P3 pilotu
 
-16 Kasım 2026. Pilot çalışma **10 Aralık 2022–6 Ocak 2023** kayıtlarını kapsamaktadır. Bu paket yalnız P1 veri doğrulaması, P2 matematiksel tanımı ve kontrol testlerini içerir. P3–P5 kesinti/onarım performans deneyleri çalıştırılmaz.
+Bu depo, şarj hizmeti verisinin zamansal çözünürlüğünün hızlı onarım önceliğine etkisini inceleyen sınırlı pilotu içerir. P1 veri doğrulaması, P2 matematiksel kontrolleri ve danışmanın istediği P3 karşılaştırmaları tekrar üretilebilir. Tam P4–P5 çalışması yapılmamıştır.
 
-## İncelenen dönem ve örneklem
+## Veri ve kapsam
 
-- Eğitim: 10–23 Aralık 2022, 14 tam gün.
-- Ayrılmış değerlendirme: 24 Aralık 2022–6 Ocak 2023, 14 tam gün.
-- Örneklem 30 istasyon ve 432 cihaz içerir. Bütün cihazlar 7 kW AC'dir.
-- İstasyonlar, statik dosyaları eşleşen 1.085 aday arasından 1001 istasyonuna geometrik olarak en yakın 30 aday olarak seçilmiştir. Kullanım miktarı bu seçimin ölçütü değildir.
+Ana örneklem 30 istasyon ve 432 adet 7 kW AC cihazdır. Eğitim dönemi 10–23 Aralık 2022, değerlendirme dönemi 24 Aralık 2022–6 Ocak 2023'tür. Ham örnek veri `data/raw/`, kaynak ve SHA-256 kayıtları `data/metadata/` içindedir. Beklenen 241.920 kayıt mevcuttur. Eksik gözlem sıfıra çevrilmez. 1063, 1068 ve 1088 ana analizde tutulur; ayrı duyarlılıkta dışlanır. `duration` türetilmiş cihaz-saat göstergesidir; gerçek enerji ihtiyacı, kullanıcı sayısı veya arıza kaydı değildir.
 
-Dönem, 30 istasyonun tamamında veri kalite koşullarını sağlayan 14 tam eğitim günü ve sonraki 14 tam değerlendirme günü bulunması esas alınarak seçilmiştir. Yöntem performansı veya öncelik listeleri bu kararda kullanılmamıştır. Bu pencerenin bütün yılı veya bugünkü Shenzhen ağını temsil ettiği ileri sürülmez.
+Yazar arşivindeki statik dosyaları eşleşen 1.085 aday arasından, 1001 istasyonuna geometrik olarak en yakın 30 istasyon seçilmiştir. Kullanım miktarı örneklem seçiminde kullanılmamıştır. `fetch_data.py` kaynak arşivden aynı sınırlı örneklemi hazırlayan isteğe bağlı adımdır. Normal tekrar üretmede veri yeniden indirilmez. `outputs/static_selection_audit.csv` bu edinim adımının kaydıdır; `run.py` kaynak arşivi tekrar taramaz. Kaynak değişirse yeni indirilen dosyalar önceki manifestle karşılaştırılmalıdır.
 
-## P1 sonuçları ve kurallar
+## Windows ve VS Code
 
-Beklenen 241.920 zaman damgasının tamamı mevcuttur. Temel alan boşluğu, yinelenen zaman damgası, 5 dakika ızgarası dışında kayıt veya uygulanan diğer sayısal kontrollerde uygunsuzluk görülmemiştir. 840 istasyon-günün tamamı geçerlidir. Tarih ve istasyon dışlanmamıştır. Eğitim panelinde 120.960 kayıt vardır.
-
-Bir gün için 288 benzersiz kayıt, sonlu temel alanlar, negatif/kesirli olmayan cihaz sayıları, busy+idle ile statik cihaz sayısının eşitliği, cihaz alt türlerinin uyumu, fiziksel süre sınırları, 7 kW enerji-süre ilişkisi ve hizmet ile boş kapasitenin toplam cihaz-zaman bütçesini aşmaması kontrol edilir. İstasyonun eğitimde en az 10 geçerli günü bulunması koşulu uygulanır. Ortak gün kuralı bütün yöntemler için aynıdır. Değer doldurma, kırpma, otomatik sıfıra çevirme veya kayıt silerek toplamı düzeltme yapılmaz.
-
-Değerlendirme döneminin verileri kalite kontrolünden geçirilmiştir; öncelik seçimi ve performans hesabında kullanılmamıştır. Sonraki aşamada seçim yalnız eğitim verisinden yapılmalıdır.
-
-### Sıfır süreli kayıtların yorumu
-
-1063, 1068 ve 1088 numaralı istasyonlarda duration bütün 28 gün boyunca kayıtlı sıfırdır. 1068 ve 1088'de 8.064 aralığın tamamında busy pozitiftir. Bu bilgi boş gözlem değildir; ancak gerçek talep yokluğu, aktif şarj veya cihazların çalışır durumda olduğu sonucunu vermez. Durum kaydının saha nedeni doğrulanmamıştır. İstasyonlar düşük kullanım nedeniyle örneklemden çıkarılmamıştır. Ayrıntılar `outputs/observation_flags.csv` dosyasındadır.
-
-## Yeniden üretme
-
-Python 3.12 ile paketin kök dizininde:
-
-```bash
-python -m venv .venv
-```
-
-Windows'ta `.venv\Scripts\activate`, Linux/macOS'ta `source .venv/bin/activate` ile ortam etkinleştirildikten sonra:
-
-```bash
-python -m pip install -r requirements.txt
-python run.py
-```
-
-`run.py` veri örneklerinin SHA-256 değerlerini doğrular, P1/P2 sonuçlarını yeniden üretir ve 14 kontrol testini çalıştırır. Veri pakete dahildir; yeniden indirmek gerekmez. Yerel yeniden üretme başarılıdır. GitHub deposu belirtilmediğinden yükleme yapılmamıştır. `.github/workflows/reproduce.yml` aktarım sonrasında aynı komutları çalıştırmak için hazırdır; GitHub Actions çalışması henüz doğrulanmamıştır.
-
-## VS Code ile Windows üzerinde çalıştırma
-
-Python 3.12 kurulu olmalıdır. ZIP dosyasını çıkardıktan sonra VS Code ile `run.py` ve `requirements.txt` dosyalarının bulunduğu `urbanev_p1_p2` klasörünü açın. Terminal türü PowerShell iken komutları sırayla çalıştırın:
+Tam proje ZIP'ini çıkarın veya GitHub deposundan indirin. VS Code'da `Tez/urbanev_p1_p2` klasörünü açın. Bu paket ham örnek verileri de içerir; elle yükleme için Git komutları gerekmez. GitHub'a dosyaları aktarırken [depo kökündeki README](../README.md) içindeki üç yükleme adımını izleyin. Kaynak CSV'leri düzenlemeyin veya Excel'de yeniden kaydetmeyin. PowerShell'de ilk kurulum:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-$env:PYTHONUTF8 = "1"
-.\.venv\Scripts\python.exe run.py
 ```
 
-Bu komutlar sanal ortamı etkinleştirmeden doğrudan ortamın Python yorumlayıcısını kullanır. İlk paket kurulumu internet bağlantısı gerektirir; normal analizde veri pakete dahil olduğu için yeniden veri indirilmez. Python eklentisi ile editörden çalıştırılacaksa `Python: Select Interpreter` komutundan `.venv` ortamı seçilmelidir. Asıl giriş dosyası `run.py` dosyasıdır.
+Her tekrar çalıştırmada aynı klasörde:
 
-Başarılı çalışmada 14 test için `OK` ve `P1 and P2 reproduced. P3-P5 are not run by this package.` mesajı görülür. Hesaplanan CSV/JSON dosyaları `outputs/` altında oluşur. Word ve Excel belgeleri bu komutla yeniden oluşturulmaz; rapordaki sayısal sonuçların kaynakları üretilir.
+```powershell
+$env:PYTHONUTF8 = "1"
+.\.venv\Scripts\python.exe run.py
+.\.venv\Scripts\python.exe verify_reference.py p1p2
+.\.venv\Scripts\python.exe run_p3.py
+.\.venv\Scripts\python.exe verify_reference.py p3
+```
 
-Python 3.12.14, numpy 2.3.5 ve pandas 2.2.3 ile Linux üzerinde paketin ayrı kopyasında, hesaplama çıktıları bulunmadan `run.py` çalıştırılmıştır. 14 test geçmiş; yeniden üretilen 10 CSV/JSON hesaplama dosyası teslim edilen karşılıklarıyla eşleşmiştir. Ortama ve test süresine göre değişen günlük ve ortam bilgisi dosyaları birebir eşleşme kapsamına alınmamıştır.
+`run.py` önceki P1–P2 hesaplarını ve 14 testini çalıştırır. Son mesajındaki P3'ün çalıştırılmadığı bilgisi yalnız bu komuta aittir. P3 ayrı `run_p3.py` komutuyla çalışır ve 14 ek test içerir. Hesaplama çıktıları `outputs/` ve `outputs/p3/` içine yeniden yazılır. Önceki çalışma saklanacaksa bu klasörler önceden kopyalanmalıdır. Word ve Excel sunum dosyaları bu komutların parçası değildir; bu belgelerin dayandığı hesaplamalar yeniden üretilir.
 
-Paylaşılan Windows çalıştırma kayıtları da incelenmiştir: Windows 11, Python 3.12.10, pandas 2.2.3 ve numpy 2.3.5 ortamında 14 test başarıyla tamamlanmıştır. Günlükteki P1 ve P2 özetlerinin bütün alanları referans sonuçlarla eşleşmektedir. Windows doğrulaması bu günlük ve ortam dosyasına dayanır; Windows üzerinde üretilen bütün CSV dosyalarının ayrı ayrı karşılaştırıldığı anlamına gelmez. Kanıt dosyaları `verification/windows/run_log.txt`, `verification/windows/environment.json` ve karşılaştırma özeti `verification/windows/summary_check.json` içindedir. Bu kayıtlar yerel Windows çalıştırmasına aittir; GitHub üzerinde çalıştırma doğrulaması henüz yapılmamıştır.
+## Linux veya macOS
 
-## GitHub üzerinden yeniden üretilebilirlik
+Python 3.12 ile proje klasöründe:
 
-Depo kökünde `run.py`, `requirements.txt`, `src/`, `tests/`, `data/`, `README.md`, `.gitattributes` ve `.github/workflows/reproduce.yml` bulunmalıdır. ZIP dosyasını tek başına yüklemek yerine proje içeriği yüklenmelidir. `.github` klasörü fazladan bir üst proje klasörünün altında bırakılmamalıdır.
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python run.py
+.venv/bin/python verify_reference.py p1p2
+.venv/bin/python run_p3.py
+.venv/bin/python verify_reference.py p3
+```
 
-İş akışı push, pull request veya elle başlatma ile Python 3.12 ortamını kurup `python run.py` çalıştıracak biçimde hazırlanmıştır. Paket henüz bir GitHub deposuna yüklenmemiştir ve GitHub Actions üzerinde başarılı çalıştırma kaydı bulunmamaktadır. GitHub üzerinden yeniden üretilebilirlik koşulunun tamamlanması için depo bağlantısı, kullanılan commit ve başarılı iş akışı çalışması paylaşılmalıdır. Depo indirildikten sonra yukarıdaki komutlar yerel olarak da kullanılabilir.
+NumPy 2.3.5 ve pandas 2.2.3 sabitlenmiştir. İlk paket kurulumu internet gerektirir. Veri pakette olduğundan normal deney yeniden indirme yapmaz. P1–P2 için önceki Windows 11 / Python 3.12.10 çalıştırma kanıtları `verification/windows/` içindedir. Bu kayıtlar yeni P3'ün Windows'ta çalıştırıldığının kanıtı değildir. Yeni P3 Python 3.12.14, NumPy 2.3.5 ve pandas 2.2.3 ile Linux ortamında doğrulanmıştır.
 
-`.gitattributes`, CSV dosyalarında otomatik satır sonu dönüşümünü kapatır. Böylece Git'in Windows/Linux satır sonu dönüşümü, kaynak dosyalarının SHA-256 kontrolünü değiştirmez. Veri dosyaları yeniden kaydedilerek veya Excel'den dışa aktarılarak değiştirilmemelidir; değişiklik yapılırsa doğrulama bunu bildirir.
+## GitHub Actions
 
-### Parametrelerin bulunduğu yerler
+Depo adresi: https://github.com/irembykbktsss/Tez
 
-| Bilgi veya parametre | Dosya | Bu aşamadaki kullanım |
-| --- | --- | --- |
-| Kaynak, pilot tarihleri, istasyon listesi ve veri özet değerleri | `data/metadata/manifest.json`, `pilot_stations.csv` | Kaynak takibi ve örneklem tanımı |
-| Veri edinimi, 30 istasyonun seçim kuralı ve tarih aralığı | `fetch_data.py` | İsteğe bağlı kaynak indirme ve hazırlama |
-| Eğitim/test sınırları ve en az 10 geçerli eğitim günü koşulu | `src/validate_p1.py` | P1 doğrulaması ve eğitim paneli |
-| Eğitim dönemi sınır kontrolü | `src/control_p2.py` | Test verisinin P2 toplam kontrolüne karışmasını önleme |
-| 5, 60 ve 1440 dakikalık temsil; 120/30 dakikalık onarım; kapasite payı | `src/model.py`, `tests/test_model.py` | Matematiksel işlevler ve küçük kontrol testleri |
-| k=3, 2 km komşuluk ve kapasite payı 1 | README ve Word raporu | P3–P5 için öneri; henüz gerçek veri deneyini çalıştıran ayarlar değil |
+İş akışı dosyası **depo kökündeki** `.github/workflows/reproduce.yml` konumundadır. Komutlar `defaults.run.working-directory: urbanev_p1_p2` ile proje alt klasöründe çalışır. Paket, iç içe `.github` klasöründeki eski iş akışını içermez. Mevcut GitHub deposunda `urbanev_p1_p2/.github/workflows/reproduce.yml` varsa elle silinmelidir; dosya yüklemek eski yolu kendiliğinden kaldırmaz. `push`, `pull_request` ve elle başlatma desteklenir.
 
-Bu paket, tanımlanmış P1–P2 pilotunu aynı girdilerle yeniden üretir. Farklı istasyon veya tarih aralığı için tek bir genel ayar dosyası henüz yoktur; ilgili kod, metadata ve kontrollerin birlikte güncellenmesi gerekir. Tam parametrik P3–P5 deney altyapısı bu paketin kapsamına dahil değildir. `outputs/static_selection_audit.csv` veri edinim adımının kaydıdır; normal `run.py` çalışması ağ erişimi yaparak istasyon seçimini tekrarlamaz.
+İlk iş P1–P2'yi, 14 testi ve referans karşılaştırmasını çalıştırır. Başarıdan sonra P3 işi 14 ek testi, 54 koşullu sınırlı pilotu ve referans karşılaştırmasını çalıştırır. Çıktılar Actions artifacts olarak kaydedilir. `p1-p2` ve `p3` işlerinin ikisinin de başarılı olması beklenir.
 
-VS Code ortam yönetimi: https://code.visualstudio.com/docs/python/environments
-Python sanal ortam açıklaması: https://docs.python.org/3.12/library/venv.html
+Bu paketin yerel hesapları ve kontrol testleri doğrulanmıştır. Uzak çalışma durumu, elle yükleme tamamlandıktan sonra Actions sayfasından kontrol edilir. Son commit'e ait `p1-p2` ve `p3` işleri başarılı olduğunda gerçek çalışma URL'si ile aynı çalışmanın tam commit kimliği paylaşılmalıdır. Yerel test başarısı, uzak GitHub başarı kaydının yerine geçmez. Yükleme adımları, dosya konumları ve 100 dosya sınırına uygun gruplar [ana README](../README.md) içindedir.
 
-## Kaynak ve dosyalar
+## Parametreler ve protokol
 
-Kaynak: UrbanEV, https://doi.org/10.5061/dryad.np5hqc04z ; yazar deposu: https://github.com/IntelligentSystemsLab/UrbanEV . Yazar arşivinden yalnız seçili istasyon üyeleri alınmış, CRC32/boyut ve tam dosya SHA-256 kontrolleri yapılmıştır. İncelenen dönemin kayıtları, doğrulanmış ham dosyalardan değerler değiştirilmeden çıkarılmıştır. `data/raw/` 28 günlük dönemi ve iki komşu sınır kaydını içerir. Sınır kayıtları eğitim veya değerlendirme toplamına dahil edilmez.
+- `config/p3_pilot.json`: tarihler, üç istasyonluk bütçe, 120/30 dakika onarım, 1/2/3 km mesafe, 0/0.5/1 aktarım payı, dışlamalar, başlangıç saatleri ve tohumlar.
+- `docs/P3_protokol.md`: sonuç hesaplanmadan önce yazılan ana protokol.
+- `docs/P3_esitlik_kontrolu.md`: ilk sonuçta ortaya çıkan eşit skor durumuna ilişkin açıkça sonradan eklenmiş yöntem duyarlılığı.
+- `src/model.py`: P2 temsil, tek kesinti kaybı ve öncelik skoru.
+- `src/pilot_p3.py`: eğitim seçimleri, bağımsız değerlendirme, negatif kontroller ve gün bloklarıyla karşılaştırma.
+- `src/validate_p1.py`: P1 kalite ve dahil etme kuralları. İlk pilotun tarih sabitleri burada korunmuştur.
 
-`fetch_data.py` isteğe bağlı olarak aynı tarih kapsamını yazar arşivinden yeniden çıkarır. Kaynak değişmişse manifest ve istasyon listesi önceki sürümle karşılaştırılmalıdır. Normal yeniden üretmede bu komutu çalıştırmak gerekmez.
+P3'te üç başlangıç rejimi vardır: bütün geçerli başlangıçlar, 08.00–10.00 ve 17.00–19.00. Bu saatler gerçek arıza dağılımı veya ölçülmüş yoğun saat iddiası değildir. İki ağ kapsamı × üç mesafe × üç aktarım payı × üç başlangıç rejimi = 54 koşul; her koşulda altı yöntem değerlendirilir.
 
-- `data/metadata/manifest.json`: incelenen tarihler, kaynak ve örnek hash değerleri, dönem seçim ölçütü.
-- `outputs/static_selection_audit.csv`: ilk coğrafi adaylık ve örneklem gerekçeleri.
-- `outputs/station_quality.csv`: 30 istasyonun kontrol sonuçları.
-- `outputs/station_day_audit.csv`: 840 istasyon-gün kararı.
-- `outputs/date_inclusion_audit.csv`: ortak eğitim/değerlendirme günleri.
-- `outputs/row_exclusions.csv`: yalnız sütun başlıkları içerir; incelenen dönemde dışlanan kayıt yoktur.
-- `outputs/observation_flags.csv`: üç istasyondaki sıfır süre gözlemlerinin açıklaması.
-- `outputs/training_panel.csv`: yalnız 10–23 Aralık eğitim kayıtları.
-- `outputs/aggregation_control.csv`: toplam kullanım ve sıralama değişmezlik kontrolü.
-- `outputs/synthetic_timing_example.csv`: açıklayıcı yapay örnek; UrbanEV deney sonucu değildir.
-- `outputs/run_log.txt`: son yeniden üretme ve test günlüğü.
+Rastgele seçim tohumu 20261129, iki günlük blok bootstrap tohumu 20261130'dur. Bootstrap 14 değerlendirme gününden oluşan yedi iki günlük blokta 5000 eşlenmiş tekrar kullanır. Örtüşen beş dakikalık senaryolar bağımsız tekrar sayılmaz.
 
-Word ve Excel, bu çıktıların okunabilir sunumlarıdır. Analizin yeniden üretimi bunların yeniden biçimlendirilmesine bağlı değildir.
+P3 yapılandırması komut satırından verilebilir: `python run_p3.py config/p3_pilot.json`. Bu teslimin referans dosyaları yalnız teslim edilen yapılandırma içindir. Parametreler değiştirilirse referans karşılaştırmasının başarısız olması beklenir; bu durum otomatik olarak referans üzerine yazılarak gizlenmez. Farklı dönem araştırması için P1 sabitleri ve veri kapsamı da birlikte güncellenmelidir.
 
-## P2 matematiksel öneri
+## Sonuçları nasıl okuyacağız
 
-Beş dakikalık aralık süresi Δ=1/12 saattir. `x[i,t]=duration[i,t]`, `a[i,t]=idle[i,t]×Δ` cihaz-saat birimindedir. Günlük/saatlik temsiller, her tam bloğun toplamının blok içindeki 5 dakikalık aralıklara eşit dağıtılmasıyla oluşturulur. Günlükte 288, saatlikte 12, ham temsilde 1 aralık vardır. Böylece toplamlar korunur; yalnız zaman içindeki dağılımın ayrıntısı değişir.
+`results.csv` her koşulda günlük, saatlik, beş dakikalık, toplam kullanım, cihaz sayısı ve sabit rastgele seçim sonuçlarını içerir. Bütün kararlar yalnız eğitimden verilir; değerlendirme aynı özgün beş dakikalık test verisiyle yapılır. Hiçbir istasyona öncelik verilmeyen referansta bütün onarımlar 120 dakika sürer.
 
-`N[i]` aynı örneklemde, istasyon i dışındaki önceden belirlenen mesafe sınırını sağlayan alternatifler olsun. `rho` boş kapasitenin aktarım için kullanılabilen ortak payıdır. İlk model tek istasyonun arızalandığı senaryolar içindir. Aynı anda, bölünebilir hizmet aktarılır; ileri saate erteleme, kuyruk, gerçek araç hareketi ve ekip rotası modellenmez.
+**Senaryo toplamı, 14 günde gerçekten korunmuş fiziksel hizmet değildir.** Birbirine alternatif, örtüşen hipotetik kesintiler için hesaplanan kayıpların toplamıdır. Bu nedenle senaryo başına beklenen cihaz-saat de ayrıca verilir. İyileşme oranının paydası, aynı olay listesindeki hızlı onarımsız kayıptır. Payda sıfırsa oran boş bırakılır.
 
-Bir aralıktaki telafi edilemeyen hizmet:
+Ana 30 istasyon / 2 km / rho=1 / eşit başlangıç koşulunda günlük ve saatlik skorların hepsi sıfırdır. Önceden belirlenen küçük kimlikle eşitlik çözme kuralı bu yüzden kararı belirler. Bu koşuldaki büyük fark tek başına çözünürlüğün genel üstünlüğü olarak yorumlanamaz. `tie_sensitivity.csv` eğitim toplamını ikinci ölçüt yapan ek kontrolü verir. Bir km koşullarında ve aktarım olmayan eşit başlangıç durumunda daha basit temsilin aynı seçimleri verdiği koşullar da mevcuttur. Tam yorum `docs/P3_sonuclar.md` içindedir.
 
-`e_r[i,t] = max(0, x_r[i,t] - rho * sum(a_r[j,t] for j in N[i]))`
+## Temel çıktı dosyaları
 
-Onarım süresi τ dakika olduğunda toplam kayıp:
+| Dosya | Anlamı |
+| --- | --- |
+| `outputs/p3/selection_frozen.json` | Test verisi yüklenmeden kaydedilen ana seçimler ve protokol/config hash değerleri |
+| `outputs/p3/training_scores.csv` | İstasyon başına eğitim skorları, sıra ve seçilip seçilmediği |
+| `outputs/p3/results.csv` | 54 koşul ve altı yöntemin 324 sonuç satırı |
+| `outputs/p3/daily_results.csv` | Başlangıç gününe göre toplulaştırılmış sonuçlar |
+| `outputs/p3/paired_block_comparisons.csv` | Yedi iki günlük blokla keşif amaçlı belirsizlik aralıkları |
+| `outputs/p3/negative_controls.csv` | Aktarımsız eşitlik ve sonlu pencere sınır muhasebesi |
+| `outputs/p3/negative_control_summary.json` | Negatif kontrol başarıları ve toleranslar |
+| `outputs/p3/tie_sensitivity.csv` | Sonradan eklenen, eğitim toplamına dayalı eşitlik kontrolü |
+| `outputs/p3/zero_station_sensitivity.csv` | Ortak 27 arızalanan istasyon üzerinden ağ duyarlılığı |
+| `outputs/p3/station_event_losses.csv` | Test kaybının arızalanan istasyonlara dağılımı |
+| `outputs/p3/outage_start_audit.csv` | Dönem, gün ve başlangıç rejimine göre geçerli olay sayısı |
+| `outputs/p3/station_scope_decisions.csv` | Dahil etme ve üç istasyonun duyarlılık amaçlı dışlanma kaydı |
+| `outputs/p3/run_metadata.json` | Ortam, kod/girdi hash değerleri, tohumlar ve git durumu |
+| `outputs/p3/run_log.txt` | Test ve hesaplama günlüğü |
+| `reference/p1p2/`, `reference/p3/` | Yeniden hesaplanan sonuçların karşılaştırılacağı teslim referansları |
 
-`L_r(i,s,τ) = sum(e_r[i,s+q] for q in range(τ/5))`
+## Sınırlılıklar ve kaynak
 
-Öncelik skoru, eğitimdeki ortak başlangıç kümesi Ω üzerinde normal ve hızlı onarımın kayıp farkının ortalamasıdır:
+Türetilmiş hizmet, anlık bölünebilir aktarım, kapalı yerel ağ, eşit istasyon arıza olasılığı ve geometrik mesafe varsayımları kullanılır. Kaynaktaki zaman etiketinin aralık başı/sonu yorumu kesin değildir. Yılbaşı içeren 14 gün, yıllık ve tüm şehre ait sonuçları desteklemez. Eşit skor duyarlılığı sonradan eklenmiştir; bağımsız doğrulayıcı analiz değildir. Keşif amaçlı bootstrap aralıkları pratik eşdeğerlik veya genel üstünlük kanıtı sayılmaz.
 
-`S_r(i) = mean(L_r(i,s,120) - L_r(i,s,30) for s in Ω)`
+UrbanEV: https://doi.org/10.5061/dryad.np5hqc04z
 
-Bu fark yalnız kesintinin 30-120. dakikaları arasındaki önlenebilen kaybı içerir. İlk 30 dakika için kayıp devam eder. Koruma etkinliği=1 parametresi kullanılmaz.
+Yazar deposu: https://github.com/IntelligentSystemsLab/UrbanEV
 
-Ω, normal onarım penceresinin tamamı ortak geçerli eğitim kayıtları içinde kalan 5 dakikalık başlangıçlardan oluşur. Aynı başlangıçlar bütün istasyonlarda/çözünürlüklerde eşit ağırlık alır. Gün sınırı aşılırsa sonraki gerçek günün kaydı gerekir; veri döngüsel olarak başa sarılmaz. İstasyonların arıza olasılıkları da eşit varsayılır. Bunlar eşit ağırlıklı başlangıç ve istasyon olasılığı varsayımlarıdır; gerçek arıza dağılımı değildir. Uçlardaki farklı zaman ağırlıkları ve olası 5 dakikalık zaman etiketi kayması P3 tasarımında açıkça incelenmelidir.
+Li ve ark. (2025), Scientific Data 12, 523: https://doi.org/10.1038/s41597-025-04874-4
 
-En büyük skora sahip sabit k istasyon seçilir; eşitlik 10 ondalıkta skor, ardından küçük station_id ile çözülür. P2 örnek girdileri k=3, normal=120, hızlı=30, R=2.000 m ve rho=1 olabilir. Bunlar gözlem değil, danışman onayına sunulan başlangıç varsayımlarıdır. R=0 veya rho=0 aktarım olmayan karşılaştırmayı verir. P2 bu girdilerle gerçek veri performans deneyi çalıştırmaz.
-
-Birden çok istasyon aynı anda arızalanacaksa tek-istasyon formülündeki kapasite her arıza için yeniden kullanılamaz. Aktarım değişkenleri için her alıcı j ve aralık t'de `sum_i f[i,j,t] <= rho*a[j,t]`, her kaynak i için `sum_j f[i,j,t] <= x[i,t]` ve `f>=0` kısıtları gerekir. Bu genişletme P3 kapsamındadır.
-
-## P2 kontrol sonuçları ve yorum sınırı
-
-30 istasyonun ortak 14 eğitim günündeki toplam türetilmiş hizmeti 25.065,58 cihaz-saattir. Yalnız toplam kullanıma göre tam sıralama üç çözünürlükte de aynıdır. Değerler bir cihazın 5 dakikalık hizmet birimine dönüştürüldüğünde eşitlik tamdır; doğrudan ondalıklı toplamada en büyük fark 4,5×10^-13 saattir ve sayısal yuvarlamadır.
-
-Zaman ayrıntısı, kesinti penceresiyle örtüşen hizmet ve aynı anda bulunabilen alternatif kapasite üzerinden skoru değiştirebilir. Alternatif kapasite ve hizmet farklı zamanlarda bulunuyorsa toplulaştırma bunları yanlış biçimde eşzamanlı gösterebilir. Sabit profillerde veya doğrusal kayıp, aktarım yokluğu ve eşit zaman ağırlıkları altında sonuçların aynı kalması beklenir. 14 küçük test, bu eşitlikleri, 30 dakikada kalan kaybı, eksik/sıfır ayrımını ve kapasite sınırlarını doğrular. Beş dakikalık seçimin gerçek veride daha iyi olduğu henüz sınanmamıştır.
-
-## Ölçüm ve model sınırlılıkları
-
-`duration` durum kayıtlarından türetilmiş toplu hizmet vekilidir; `volume` bu süre ve cihaz gücünden hesaplanmış enerji vekilidir. Bireysel istenen enerji, kullanıcı sayısı, gerçek arıza ve gerçek onarım zamanı ölçülmez. Kaynak, zaman damgasının aralık başını mı sonunu mu gösterdiğini kesinleştirmediğinden ilk muhasebe kuralında `[t,t+5 dakika)` kabulü önerilir; bu saha doğrulaması değildir. P3 öncesinde bu seçim ve ortak ±5 dakika kaydırma duyarlılığı ele alınmalıdır.
-
-Yerel ağ sınırı dışındaki alternatifler gözlenmez. Bu nedenle ileride hesaplanacak hizmet kaybı yalnız tanımlanan 30 istasyonlu kapalı pilot ağ için geçerlidir. Gerçek kullanıcı mağduriyeti, enerji yoksulluğu veya gerçekleşmiş bakım getirisi olarak yorumlanamaz.
-
-## Lisans ve kaynak gösterimi
-
-UrbanEV veri kaynağı ve yazar deposu CC0 1.0 belirtir: https://creativecommons.org/publicdomain/zero/1.0/ . Bilimsel kaynak gösterimi korunmalıdır. Kod için ayrıca bir açık kaynak lisansı seçilmemiştir. Yazar makalesi: Li, H. ve ark. (2025), Scientific Data 12, 523, https://doi.org/10.1038/s41597-025-04874-4 .
+Veri kaynağı CC0 1.0 belirtir; bilimsel kaynak gösterimi korunmalıdır. Kod için ayrıca açık kaynak lisansı seçilmemiştir. `.gitattributes` kaynak CSV satır sonlarını korur. Ham CSV'ler Excel'de yeniden kaydedilmemelidir; bu işlem SHA-256 kontrolünü değiştirir.

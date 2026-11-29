@@ -122,6 +122,6 @@ test_missing_timestamp_is_distinct_from_missing_cell (test_p1.QualityTests.test_
 test_real_zero_remains_valid (test_p1.QualityTests.test_real_zero_remains_valid) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 0.195s
+Ran 14 tests in 0.389s
 
 OK

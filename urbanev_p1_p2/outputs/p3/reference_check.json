@@ -1,0 +1,56 @@
+{
+  "stage": "p3",
+  "matched_files": 10,
+  "numeric_rtol": 1e-10,
+  "numeric_atol": 1e-09,
+  "checks": [
+    {
+      "file": "daily_results.csv",
+      "rows": 4536,
+      "status": "matched"
+    },
+    {
+      "file": "negative_controls.csv",
+      "rows": 90,
+      "status": "matched"
+    },
+    {
+      "file": "paired_block_comparisons.csv",
+      "rows": 270,
+      "status": "matched"
+    },
+    {
+      "file": "results.csv",
+      "rows": 324,
+      "status": "matched"
+    },
+    {
+      "file": "station_event_losses.csv",
+      "rows": 1539,
+      "status": "matched"
+    },
+    {
+      "file": "tie_sensitivity.csv",
+      "rows": 162,
+      "status": "matched"
+    },
+    {
+      "file": "training_scores.csv",
+      "rows": 9234,
+      "status": "matched"
+    },
+    {
+      "file": "zero_station_sensitivity.csv",
+      "rows": 162,
+      "status": "matched"
+    },
+    {
+      "file": "negative_control_summary.json",
+      "status": "matched_json"
+    },
+    {
+      "file": "selection_frozen.json",
+      "status": "matched_json"
+    }
+  ]
+}

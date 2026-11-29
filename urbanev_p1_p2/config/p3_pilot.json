@@ -1,0 +1,38 @@
+{
+  "protocol_version": "p3-pilot-1.0",
+  "timezone": "Asia/Shanghai",
+  "timestamp_convention": "label is the beginning of the five-minute interval; unverified source convention",
+  "train_start": "2022-12-10",
+  "train_end_exclusive": "2022-12-24",
+  "test_start": "2022-12-24",
+  "test_end_exclusive": "2023-01-07",
+  "bin_minutes": 5,
+  "normal_repair_minutes": 120,
+  "fast_repair_minutes": 30,
+  "priority_station_count": 3,
+  "resolutions_minutes": [1440, 60, 5],
+  "radii_km": [1.0, 2.0, 3.0],
+  "capacity_shares": [0.0, 0.5, 1.0],
+  "station_scopes": {
+    "all_30": [],
+    "exclude_zero_27": [1063, 1068, 1088]
+  },
+  "start_regimes": {
+    "uniform": null,
+    "morning_08_10": [480, 600],
+    "evening_17_19": [1020, 1140]
+  },
+  "main_case": {"station_scope": "all_30", "radius_km": 2.0, "capacity_share": 1.0, "start_regime": "uniform"},
+  "random_selection_seed": 20261129,
+  "bootstrap_seed": 20261130,
+  "bootstrap_block_days": 2,
+  "bootstrap_replicates": 5000,
+  "tie_decimals": 10,
+  "numeric_tolerance_device_hours": 1e-9,
+  "station_failure_weights": "equal within each station scope",
+  "start_time_weights": "equal across all complete windows within each start regime",
+  "cross_midnight_windows": true,
+  "wrap_observed_periods": false,
+  "missing_value_policy": "fail without imputation",
+  "zero_duration_policy": "retain in main analysis; remove only the three declared stations in sensitivity analysis"
+}

@@ -1,0 +1,56 @@
+{
+  "stage": "p1p2",
+  "matched_files": 10,
+  "numeric_rtol": 1e-10,
+  "numeric_atol": 1e-09,
+  "checks": [
+    {
+      "file": "aggregation_control.csv",
+      "rows": 30,
+      "status": "matched"
+    },
+    {
+      "file": "date_inclusion_audit.csv",
+      "rows": 28,
+      "status": "matched"
+    },
+    {
+      "file": "observation_flags.csv",
+      "rows": 3,
+      "status": "matched"
+    },
+    {
+      "file": "row_exclusions.csv",
+      "rows": 0,
+      "status": "matched"
+    },
+    {
+      "file": "station_day_audit.csv",
+      "rows": 840,
+      "status": "matched"
+    },
+    {
+      "file": "station_quality.csv",
+      "rows": 30,
+      "status": "matched"
+    },
+    {
+      "file": "synthetic_timing_example.csv",
+      "rows": 6,
+      "status": "matched"
+    },
+    {
+      "file": "training_panel.csv",
+      "rows": 120960,
+      "status": "matched"
+    },
+    {
+      "file": "p1_summary.json",
+      "status": "matched_json"
+    },
+    {
+      "file": "p2_control_summary.json",
+      "status": "matched_json"
+    }
+  ]
+}

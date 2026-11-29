@@ -1,0 +1,180 @@
+$ python -m unittest discover -s tests_p3 -v
+test_bootstrap_uses_seven_paired_two_day_blocks (test_pilot_p3.PilotTests.test_bootstrap_uses_seven_paired_two_day_blocks) ... ok
+test_capacity_is_concurrent_and_cannot_exceed_service_or_idle (test_pilot_p3.PilotTests.test_capacity_is_concurrent_and_cannot_exceed_service_or_idle) ... ok
+test_coverage_formula_accounts_for_finite_boundary_effect (test_pilot_p3.PilotTests.test_coverage_formula_accounts_for_finite_boundary_effect) ... ok
+test_cross_midnight_allowed_but_period_end_not_wrapped (test_pilot_p3.PilotTests.test_cross_midnight_allowed_but_period_end_not_wrapped) ... ok
+test_failed_station_not_its_own_alternative (test_pilot_p3.PilotTests.test_failed_station_not_its_own_alternative) ... ok
+test_fixed_seed_and_training_selection_are_reproducible (test_pilot_p3.PilotTests.test_fixed_seed_and_training_selection_are_reproducible) ... ok
+test_geometric_neighbors_are_symmetric_and_exclude_self (test_pilot_p3.PilotTests.test_geometric_neighbors_are_symmetric_and_exclude_self) ... ok
+test_half_hour_loss_remains_after_fast_repair (test_pilot_p3.PilotTests.test_half_hour_loss_remains_after_fast_repair) ... ok
+test_no_missing_to_zero_or_silent_duplicate_grid (test_pilot_p3.PilotTests.test_no_missing_to_zero_or_silent_duplicate_grid) ... ok
+test_no_transfer_has_no_geographic_effect (test_pilot_p3.PilotTests.test_no_transfer_has_no_geographic_effect) ... ok
+test_periodic_negative_control_preserves_equal_scores (test_pilot_p3.PilotTests.test_periodic_negative_control_preserves_equal_scores) ... ok
+test_predeclared_start_bands_have_exact_counts (test_pilot_p3.PilotTests.test_predeclared_start_bands_have_exact_counts) ... ok
+test_training_total_tiebreak_preserves_positive_score_priority (test_pilot_p3.PilotTests.test_training_total_tiebreak_preserves_positive_score_priority) ... ok
+test_vectorized_event_losses_match_independent_scalar_model (test_pilot_p3.PilotTests.test_vectorized_event_losses_match_independent_scalar_model) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.202s
+
+OK
+
+$ python src/pilot_p3.py
+{
+  "protocol_version": "p3-pilot-1.0",
+  "scope": "limited_P3_only_P4_P5_not_run",
+  "case_count": 54,
+  "methods_per_case": 6,
+  "result_rows": 324,
+  "evaluation_days": 14,
+  "all_selections_frozen_before_test_load": true,
+  "selection_frozen_sha256": "5ee887695f4a4cffa363543c42e3a66c1320baec0fc5ab45fc7cf2c5989d7047",
+  "negative_controls": {
+    "periodic_no_transfer_equal_scores_pass": true,
+    "periodic_no_transfer_identical_full_ranking": true,
+    "finite_boundary_decomposition_pass": true,
+    "periodic_max_error_device_hours": 3.5704772471945034e-13,
+    "finite_decomposition_max_error_device_hours": 3.9612757518625585e-13,
+    "finite_no_transfer_identical_full_ranking": true,
+    "finite_start_count": 4009,
+    "periodic_control_start_count": 4032,
+    "periodic_control_used_for_empirical_performance": false,
+    "tolerance_device_hours": 1e-09,
+    "rho_zero_radius_invariance_pass": true
+  },
+  "main_results": [
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "daily",
+      "selected_station_ids": "1001,1002,1003",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 0.0,
+      "remaining_loss_scenario_sum_device_hours": 7136.5,
+      "expected_prevented_device_hours_per_outage": 0.0,
+      "improvement_fraction": 0.0,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 0.0
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "hourly",
+      "selected_station_ids": "1001,1002,1003",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 0.0,
+      "remaining_loss_scenario_sum_device_hours": 7136.5,
+      "expected_prevented_device_hours_per_outage": 0.0,
+      "improvement_fraction": 0.0,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 0.0
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "five_min",
+      "selected_station_ids": "1035,1014,1001",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 5350.5,
+      "remaining_loss_scenario_sum_device_hours": 1786.0,
+      "expected_prevented_device_hours_per_outage": 0.0444874033,
+      "improvement_fraction": 0.7497372662,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 5350.5
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "total_service",
+      "selected_station_ids": "1037,1035,1022",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 4024.5,
+      "remaining_loss_scenario_sum_device_hours": 3112.0,
+      "expected_prevented_device_hours_per_outage": 0.03346221,
+      "improvement_fraction": 0.5639318994,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 4024.5
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "device_count",
+      "selected_station_ids": "1037,1035,1013",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 4024.5,
+      "remaining_loss_scenario_sum_device_hours": 3112.0,
+      "expected_prevented_device_hours_per_outage": 0.03346221,
+      "improvement_fraction": 0.5639318994,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 4024.5
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "fixed_random",
+      "selected_station_ids": "1060,1003,1088",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 0.0,
+      "remaining_loss_scenario_sum_device_hours": 7136.5,
+      "expected_prevented_device_hours_per_outage": 0.0,
+      "improvement_fraction": 0.0,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 0.0
+    }
+  ],
+  "interpretation": "Scenario sums enumerate overlapping alternative events; not realized 14-day service. No annual generalization."
+}

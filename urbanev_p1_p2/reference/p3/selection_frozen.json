@@ -1,0 +1,2256 @@
+{
+  "config_sha256": "2be446173cfca45854a9055ea338368633aaebffad5d50850e854d999d34aaf3",
+  "protocol_sha256": "ec14d650d32fa87e213f9c5647125e4fd7ce8844b158e681d8dec60d6da0288c",
+  "train_start": "2022-12-10",
+  "train_end_exclusive": "2022-12-24",
+  "test_data_loaded_at_selection_time": false,
+  "random_selection_seed": 20261129,
+  "fixed_random_permutation": [
+    1060,
+    1003,
+    1088,
+    1052,
+    1032,
+    1068,
+    1002,
+    1056,
+    1074,
+    1015,
+    1049,
+    1064,
+    1044,
+    1022,
+    1016,
+    1066,
+    1031,
+    1001,
+    1041,
+    1035,
+    1014,
+    1027,
+    1058,
+    1063,
+    1013,
+    1062,
+    1017,
+    1054,
+    1037,
+    1065
+  ],
+  "cases": [
+    {
+      "case_id": "all_30_R1_rho0_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 0.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho0_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 0.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1049
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1049
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho0_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 0.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho0.5_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 0.5,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1015
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1015
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1015
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho0.5_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 0.5,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1015
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1001
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho0.5_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 0.5,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1015
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1015
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1015
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1016
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1016
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1016
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho1_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 1.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1016
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1001
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R1_rho1_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 1.0,
+      "capacity_share": 1.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1016
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1016
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1016
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho0_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 0.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho0_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 0.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1049
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1049
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho0_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 0.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho0.5_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 0.5,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho0.5_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 0.5,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho0.5_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 0.5,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho1_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R2_rho1_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho0_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 0.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho0_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 0.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1049
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1049
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho0_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 0.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho0.5_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 0.5,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho0.5_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 0.5,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho0.5_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 0.5,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho1_morning_08_10",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 1.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "all_30_R3_rho1_evening_17_19",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 3.0,
+      "capacity_share": 1.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1088
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho0_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 0.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho0_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 0.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1049
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1049
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho0_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 0.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho0.5_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 0.5,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1015
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1015
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1015
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho0.5_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 0.5,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1015
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1001
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho0.5_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 0.5,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1015
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1015
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1015
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho1_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1016
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1016
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1016
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho1_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 1.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1016
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1001
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R1_rho1_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 1.0,
+      "capacity_share": 1.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1014,
+          1016
+        ],
+        "hourly": [
+          1035,
+          1014,
+          1016
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1016
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho0_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 0.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho0_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 0.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1049
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1049
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho0_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 0.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho0.5_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 0.5,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho0.5_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 0.5,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho0.5_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 0.5,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho1_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho1_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R2_rho1_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho0_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 0.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho0_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 0.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1049
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1049
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho0_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 0.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1037,
+          1035,
+          1022
+        ],
+        "hourly": [
+          1037,
+          1035,
+          1022
+        ],
+        "five_min": [
+          1037,
+          1035,
+          1022
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho0.5_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 0.5,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho0.5_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 0.5,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho0.5_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 0.5,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1035,
+          1001,
+          1002
+        ],
+        "hourly": [
+          1035,
+          1001,
+          1002
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho1_uniform",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "training_start_count": 4009,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho1_morning_08_10",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 1.0,
+      "start_regime": "morning_08_10",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    },
+    {
+      "case_id": "exclude_zero_27_R3_rho1_evening_17_19",
+      "station_scope": "exclude_zero_27",
+      "station_count": 27,
+      "radius_km": 3.0,
+      "capacity_share": 1.0,
+      "start_regime": "evening_17_19",
+      "training_start_count": 336,
+      "selections": {
+        "daily": [
+          1001,
+          1002,
+          1003
+        ],
+        "hourly": [
+          1001,
+          1002,
+          1003
+        ],
+        "five_min": [
+          1035,
+          1014,
+          1001
+        ],
+        "total_service": [
+          1037,
+          1035,
+          1022
+        ],
+        "device_count": [
+          1037,
+          1035,
+          1013
+        ],
+        "fixed_random": [
+          1060,
+          1003,
+          1052
+        ]
+      }
+    }
+  ]
+}

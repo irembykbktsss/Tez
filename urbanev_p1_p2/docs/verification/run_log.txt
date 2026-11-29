@@ -1,0 +1,428 @@
+python run.py
+{
+  "sample_stations": 30,
+  "training_eligible_stations": 30,
+  "included_station_ids": [
+    1001,
+    1002,
+    1003,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1022,
+    1027,
+    1031,
+    1032,
+    1035,
+    1037,
+    1041,
+    1044,
+    1049,
+    1052,
+    1054,
+    1056,
+    1058,
+    1060,
+    1062,
+    1063,
+    1064,
+    1065,
+    1066,
+    1068,
+    1074,
+    1088
+  ],
+  "excluded_station_ids": [],
+  "audited_days": 28,
+  "expected_rows": 241920,
+  "observed_rows": 241920,
+  "missing_slots": 0,
+  "invalid_rows": 0,
+  "station_days": 840,
+  "valid_station_days": 840,
+  "common_train_dates": [
+    "2022-12-10",
+    "2022-12-11",
+    "2022-12-12",
+    "2022-12-13",
+    "2022-12-14",
+    "2022-12-15",
+    "2022-12-16",
+    "2022-12-17",
+    "2022-12-18",
+    "2022-12-19",
+    "2022-12-20",
+    "2022-12-21",
+    "2022-12-22",
+    "2022-12-23"
+  ],
+  "reserved_common_test_dates": [
+    "2022-12-24",
+    "2022-12-25",
+    "2022-12-26",
+    "2022-12-27",
+    "2022-12-28",
+    "2022-12-29",
+    "2022-12-30",
+    "2022-12-31",
+    "2023-01-01",
+    "2023-01-02",
+    "2023-01-03",
+    "2023-01-04",
+    "2023-01-05",
+    "2023-01-06"
+  ],
+  "common_train_days": 14,
+  "reserved_common_test_days": 14,
+  "training_panel_rows": 120960,
+  "training_total_device_hours": 25065.583333333332,
+  "all_sample_observed_zero_duration_fraction": 0.3455109126984127,
+  "inclusion_threshold_training_days": 10,
+  "no_imputation": true,
+  "test_values_used_for_selection": false,
+  "outage_experiments_run": false,
+  "gate_pass": true,
+  "gate_definition": "At least 20 training-eligible stations and 7 common complete days in each predeclared period; test validity is a feasibility gate only, not a station selector."
+}
+
+{
+  "stations_tested": 30,
+  "training_days_per_station": 14,
+  "common_training_end": "2022-12-23T23:55:00",
+  "identical_full_ranking": true,
+  "exact_integer_unit_sums_equal": true,
+  "max_float_difference_hours": 4.547473508864641e-13,
+  "total_training_service_device_hours": 25065.583333333336,
+  "top3_total_use_control": [
+    1037,
+    1035,
+    1022
+  ],
+  "p3_p4_real_data_experiments_run": false,
+  "synthetic_examples_are_empirical_results": false
+}
+
+test_30_minute_repair_still_loses_service (test_model.ModelTests.test_30_minute_repair_still_loses_service) ... ok
+test_additive_totals_and_ranks_are_preserved (test_model.ModelTests.test_additive_totals_and_ranks_are_preserved) ... ok
+test_capacity_never_exceeds_available (test_model.ModelTests.test_capacity_never_exceeds_available) ... ok
+test_constant_profiles_give_equal_scores (test_model.ModelTests.test_constant_profiles_give_equal_scores) ... ok
+test_deterministic_ties (test_model.ModelTests.test_deterministic_ties) ... ok
+test_incomplete_day_rejected (test_model.ModelTests.test_incomplete_day_rejected) ... ok
+test_missing_is_not_zero (test_model.ModelTests.test_missing_is_not_zero) ... ok
+test_temporal_capacity_aggregation_can_hide_shortfall (test_model.ModelTests.test_temporal_capacity_aggregation_can_hide_shortfall) ... ok
+test_time_localized_use_can_change_order (test_model.ModelTests.test_time_localized_use_can_change_order) ... ok
+test_uniform_periodic_start_linear_case_is_invariant (test_model.ModelTests.test_uniform_periodic_start_linear_case_is_invariant) ... ok
+test_window_outside_data_rejected (test_model.ModelTests.test_window_outside_data_rejected) ... ok
+test_missing_cell_is_not_valid_zero (test_p1.QualityTests.test_missing_cell_is_not_valid_zero) ... ok
+test_missing_timestamp_is_distinct_from_missing_cell (test_p1.QualityTests.test_missing_timestamp_is_distinct_from_missing_cell) ... ok
+test_real_zero_remains_valid (test_p1.QualityTests.test_real_zero_remains_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.303s
+
+OK
+
+P1 and P2 reproduced. P3-P5 are not run by this package.
+
+
+python verify_reference.py p1p2
+{
+  "stage": "p1p2",
+  "matched_files": 10,
+  "numeric_rtol": 1e-10,
+  "numeric_atol": 1e-09,
+  "checks": [
+    {
+      "file": "aggregation_control.csv",
+      "rows": 30,
+      "status": "matched"
+    },
+    {
+      "file": "date_inclusion_audit.csv",
+      "rows": 28,
+      "status": "matched"
+    },
+    {
+      "file": "observation_flags.csv",
+      "rows": 3,
+      "status": "matched"
+    },
+    {
+      "file": "row_exclusions.csv",
+      "rows": 0,
+      "status": "matched"
+    },
+    {
+      "file": "station_day_audit.csv",
+      "rows": 840,
+      "status": "matched"
+    },
+    {
+      "file": "station_quality.csv",
+      "rows": 30,
+      "status": "matched"
+    },
+    {
+      "file": "synthetic_timing_example.csv",
+      "rows": 6,
+      "status": "matched"
+    },
+    {
+      "file": "training_panel.csv",
+      "rows": 120960,
+      "status": "matched"
+    },
+    {
+      "file": "p1_summary.json",
+      "status": "matched_json"
+    },
+    {
+      "file": "p2_control_summary.json",
+      "status": "matched_json"
+    }
+  ]
+}
+
+
+python run_p3.py
+test_bootstrap_uses_seven_paired_two_day_blocks (test_pilot_p3.PilotTests.test_bootstrap_uses_seven_paired_two_day_blocks) ... ok
+test_capacity_is_concurrent_and_cannot_exceed_service_or_idle (test_pilot_p3.PilotTests.test_capacity_is_concurrent_and_cannot_exceed_service_or_idle) ... ok
+test_coverage_formula_accounts_for_finite_boundary_effect (test_pilot_p3.PilotTests.test_coverage_formula_accounts_for_finite_boundary_effect) ... ok
+test_cross_midnight_allowed_but_period_end_not_wrapped (test_pilot_p3.PilotTests.test_cross_midnight_allowed_but_period_end_not_wrapped) ... ok
+test_failed_station_not_its_own_alternative (test_pilot_p3.PilotTests.test_failed_station_not_its_own_alternative) ... ok
+test_fixed_seed_and_training_selection_are_reproducible (test_pilot_p3.PilotTests.test_fixed_seed_and_training_selection_are_reproducible) ... ok
+test_geometric_neighbors_are_symmetric_and_exclude_self (test_pilot_p3.PilotTests.test_geometric_neighbors_are_symmetric_and_exclude_self) ... ok
+test_half_hour_loss_remains_after_fast_repair (test_pilot_p3.PilotTests.test_half_hour_loss_remains_after_fast_repair) ... ok
+test_no_missing_to_zero_or_silent_duplicate_grid (test_pilot_p3.PilotTests.test_no_missing_to_zero_or_silent_duplicate_grid) ... ok
+test_no_transfer_has_no_geographic_effect (test_pilot_p3.PilotTests.test_no_transfer_has_no_geographic_effect) ... ok
+test_periodic_negative_control_preserves_equal_scores (test_pilot_p3.PilotTests.test_periodic_negative_control_preserves_equal_scores) ... ok
+test_predeclared_start_bands_have_exact_counts (test_pilot_p3.PilotTests.test_predeclared_start_bands_have_exact_counts) ... ok
+test_training_total_tiebreak_preserves_positive_score_priority (test_pilot_p3.PilotTests.test_training_total_tiebreak_preserves_positive_score_priority) ... ok
+test_vectorized_event_losses_match_independent_scalar_model (test_pilot_p3.PilotTests.test_vectorized_event_losses_match_independent_scalar_model) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.078s
+
+OK
+
+{
+  "protocol_version": "p3-pilot-1.0",
+  "scope": "limited_P3_only_P4_P5_not_run",
+  "case_count": 54,
+  "methods_per_case": 6,
+  "result_rows": 324,
+  "evaluation_days": 14,
+  "all_selections_frozen_before_test_load": true,
+  "selection_frozen_sha256": "478f57a490e0c911a96e215e118d1edbb68f0ec888b34e37a4177e301e22464c",
+  "negative_controls": {
+    "periodic_no_transfer_equal_scores_pass": true,
+    "periodic_no_transfer_identical_full_ranking": true,
+    "finite_boundary_decomposition_pass": true,
+    "periodic_max_error_device_hours": 3.5704772471945034e-13,
+    "finite_decomposition_max_error_device_hours": 3.9612757518625585e-13,
+    "finite_no_transfer_identical_full_ranking": true,
+    "finite_start_count": 4009,
+    "periodic_control_start_count": 4032,
+    "periodic_control_used_for_empirical_performance": false,
+    "tolerance_device_hours": 1e-09,
+    "rho_zero_radius_invariance_pass": true
+  },
+  "main_results": [
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "daily",
+      "selected_station_ids": "1001,1002,1003",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 0.0,
+      "remaining_loss_scenario_sum_device_hours": 7136.5,
+      "expected_prevented_device_hours_per_outage": 0.0,
+      "improvement_fraction": 0.0,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 0.0
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "hourly",
+      "selected_station_ids": "1001,1002,1003",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 0.0,
+      "remaining_loss_scenario_sum_device_hours": 7136.5,
+      "expected_prevented_device_hours_per_outage": 0.0,
+      "improvement_fraction": 0.0,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 0.0
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "five_min",
+      "selected_station_ids": "1035,1014,1001",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 5350.5,
+      "remaining_loss_scenario_sum_device_hours": 1786.0,
+      "expected_prevented_device_hours_per_outage": 0.0444874033,
+      "improvement_fraction": 0.7497372662,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 5350.5
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "total_service",
+      "selected_station_ids": "1037,1035,1022",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 4024.5,
+      "remaining_loss_scenario_sum_device_hours": 3112.0,
+      "expected_prevented_device_hours_per_outage": 0.03346221,
+      "improvement_fraction": 0.5639318994,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 4024.5
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "device_count",
+      "selected_station_ids": "1037,1035,1013",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 4024.5,
+      "remaining_loss_scenario_sum_device_hours": 3112.0,
+      "expected_prevented_device_hours_per_outage": 0.03346221,
+      "improvement_fraction": 0.5639318994,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 4024.5
+    },
+    {
+      "case_id": "all_30_R2_rho1_uniform",
+      "station_scope": "all_30",
+      "station_count": 30,
+      "radius_km": 2.0,
+      "capacity_share": 1.0,
+      "start_regime": "uniform",
+      "method": "fixed_random",
+      "selected_station_ids": "1060,1003,1088",
+      "training_start_count": 4009,
+      "test_start_count": 4009,
+      "scenario_count": 120270,
+      "test_days": 14,
+      "unprioritized_loss_scenario_sum_device_hours": 7136.5,
+      "prevented_loss_scenario_sum_device_hours": 0.0,
+      "remaining_loss_scenario_sum_device_hours": 7136.5,
+      "expected_prevented_device_hours_per_outage": 0.0,
+      "improvement_fraction": 0.0,
+      "common27_scenario_count": 108243,
+      "common27_unprioritized_loss_sum_device_hours": 7136.5,
+      "common27_prevented_loss_sum_device_hours": 0.0
+    }
+  ],
+  "interpretation": "Scenario sums enumerate overlapping alternative events; not realized 14-day service. No annual generalization."
+}
+
+Limited P3 reproduced. Full P4-P5 experiments were not run.
+
+
+python verify_reference.py p3
+{
+  "stage": "p3",
+  "matched_files": 10,
+  "numeric_rtol": 1e-10,
+  "numeric_atol": 1e-09,
+  "checks": [
+    {
+      "file": "daily_results.csv",
+      "rows": 4536,
+      "status": "matched"
+    },
+    {
+      "file": "negative_controls.csv",
+      "rows": 90,
+      "status": "matched"
+    },
+    {
+      "file": "paired_block_comparisons.csv",
+      "rows": 270,
+      "status": "matched"
+    },
+    {
+      "file": "results.csv",
+      "rows": 324,
+      "status": "matched"
+    },
+    {
+      "file": "station_event_losses.csv",
+      "rows": 1539,
+      "status": "matched"
+    },
+    {
+      "file": "tie_sensitivity.csv",
+      "rows": 162,
+      "status": "matched"
+    },
+    {
+      "file": "training_scores.csv",
+      "rows": 9234,
+      "status": "matched"
+    },
+    {
+      "file": "zero_station_sensitivity.csv",
+      "rows": 162,
+      "status": "matched"
+    },
+    {
+      "file": "negative_control_summary.json",
+      "status": "matched_json"
+    },
+    {
+      "file": "selection_frozen.json",
+      "status": "matched_json"
+    }
+  ]
+}
