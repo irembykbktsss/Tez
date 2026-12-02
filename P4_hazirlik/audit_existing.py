@@ -10,6 +10,35 @@ import json
 import math
 from pathlib import Path
 import subprocess
+from datetime import datetime, timezone
+
+PACKAGE = Path(__file__).resolve().parent
+
+
+def source_files(repo):
+    """Use Git provenance when available; also accept an extracted repository ZIP."""
+    try:
+        top = subprocess.check_output(
+            ['git', '-C', str(repo), 'rev-parse', '--show-toplevel'],
+            text=True, stderr=subprocess.DEVNULL).strip()
+        if Path(top).resolve() != repo:
+            raise ValueError('Parent directory is a different Git repository.')
+        commit = subprocess.check_output(
+            ['git', '-C', str(repo), 'rev-parse', 'HEAD'],
+            text=True, stderr=subprocess.DEVNULL).strip()
+        paths = subprocess.check_output(
+            ['git', '-C', str(repo), 'ls-files', 'urbanev_p1_p2'],
+            text=True, stderr=subprocess.DEVNULL).splitlines()
+        if not paths:
+            raise ValueError('Scientific project is not tracked here.')
+        return sorted(paths), commit, 'git_tracked_files'
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        ignored = {'.git', '.venv', 'venv', '__pycache__', '.pytest_cache', '.mypy_cache'}
+        paths = sorted(p.relative_to(repo).as_posix()
+                       for p in (repo / 'urbanev_p1_p2').rglob('*')
+                       if p.is_file() and not ignored.intersection(p.parts)
+                       and p.suffix not in {'.pyc', '.pyo'})
+        return paths, None, 'filesystem_without_git_provenance'
 
 
 def read_csv(path):
@@ -25,7 +54,7 @@ def write_csv(path, rows):
     if not rows:
         return
     with path.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
 
@@ -39,13 +68,24 @@ def distance(a, b):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--repo', type=Path, required=True)
-    ap.add_argument('--out', type=Path, default=Path('evidence'))
+    ap.add_argument('--repo', type=Path, default=PACKAGE.parent)
+    ap.add_argument('--out', type=Path, default=PACKAGE / 'evidence_reproduced')
     args = ap.parse_args()
-    root = args.repo.resolve() / 'urbanev_p1_p2'
-    out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
+    args.repo = args.repo.resolve()
+    root = args.repo / 'urbanev_p1_p2'
+    required = ['data/metadata/station_information.csv', 'data/metadata/pile_rated_power.csv',
+                'data/metadata/archive_index.json', 'data/metadata/pilot_stations.csv',
+                'outputs/p3/results.csv', 'outputs/p3/tie_sensitivity.csv',
+                'outputs/p3/station_event_losses.csv']
+    missing = [name for name in required if not (root / name).is_file()]
+    if missing:
+        ap.error('P3 kaynaklari bulunamadi. --repo, urbanev_p1_p2 klasorunu iceren Tez dizini olmali. Eksik: ' + ', '.join(missing))
+    out = args.out.resolve()
+    if out.is_relative_to(root) or out == PACKAGE / 'evidence':
+        ap.error('Cikti icin P3 veya referans evidence klasoru kullanilamaz. evidence_reproduced gibi ayri bir klasor secin.')
+    out.mkdir(parents=True, exist_ok=True)
     # Hash the entire tracked scientific project before and after the audit.
-    tracked = subprocess.check_output(['git', '-C', str(args.repo), 'ls-files', 'urbanev_p1_p2'], text=True).splitlines()
+    tracked, commit, enumeration = source_files(args.repo)
     before = {p: sha(args.repo / p) for p in tracked if (args.repo / p).is_file()}
     meta = root/'data/metadata'
     stations = read_csv(meta/'station_information.csv')
@@ -189,9 +229,11 @@ def main():
     after = {p: sha(args.repo / p) for p in before}
     assert before == after, 'Source files changed during read-only audit.'
     (out/'source_hashes.json').write_text(json.dumps(before, ensure_ascii=False, indent=2), encoding='utf-8')
-    summary = dict(audit_date='2026-12-02', audited_worktree_commit=subprocess.check_output(['git','-C',str(args.repo),'rev-parse','HEAD'],text=True).strip(),
+    summary = dict(audit_date=datetime.now(timezone.utc).date().isoformat(), audited_worktree_commit=commit,
         known_successful_p3_commit='9fcb05fd649234d5d0014ea357defdc27781cc4d',
-        original_scientific_files_unchanged=True, tracked_scientific_files_hashed=len(before),
+        original_scientific_files_unchanged=True, scientific_files_hashed=len(before),
+        tracked_scientific_files_hashed=len(before) if enumeration == 'git_tracked_files' else None,
+        source_file_enumeration=enumeration,
         input_time_series_parsed=False, existing_raw_bytes_read_for_checksum=True,
         new_time_series_downloaded_or_parsed=False, p4_p5_experiments_run=False,
         static_inventory_stations=len(stations), static_eligible_7kw_ac=len(eligible),

@@ -1,5 +1,5 @@
 """Exact, synthetic mathematical controls only. No UrbanEV/P4 experiment.
-Usage: python math_checks.py --out evidence/math_checks.json
+Usage: python math_checks.py --out evidence_reproduced/math_checks.json
 """
 from fractions import Fraction as F
 from itertools import product
@@ -14,8 +14,11 @@ def phi(x):
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--out',type=Path,default=Path('evidence/math_checks.json'))
+    package=Path(__file__).resolve().parent
+    ap.add_argument('--out',type=Path,default=package/'evidence_reproduced/math_checks.json')
     args=ap.parse_args()
+    if args.out.resolve().is_relative_to(package/'evidence'):
+        ap.error('Referans evidence dosyalari korunur. evidence_reproduced gibi ayri bir cikti secin.')
     count=0; equalities=0; strict=0
     for z in product(range(-2,3),repeat=3):
         for weights in product(range(3),repeat=3):
