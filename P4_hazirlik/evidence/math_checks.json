@@ -1,0 +1,31 @@
+{
+  "p4_p5_experiments_run": false,
+  "synthetic_only": true,
+  "exact_jensen_cases": 3250,
+  "equality_cases": 2194,
+  "strict_cases": 1056,
+  "all_exact_checks_pass": true,
+  "mismatched_weight_example": {
+    "z": [
+      -1,
+      3
+    ],
+    "weights": [
+      9,
+      1
+    ],
+    "fine_weighted_loss": 3,
+    "uniform_aggregate_weighted_loss": 10,
+    "fine_minus_coarse": -7,
+    "matched_jensen_term": 3,
+    "weight_mismatch_term": -10
+  },
+  "decision_counterexample": {
+    "fine_train_choice": "B",
+    "coarse_train_choice": "A",
+    "fine_future_service": 0,
+    "coarse_future_service": 3,
+    "units": "abstract normalized example, not UrbanEV"
+  },
+  "periodic_coverage_each_bin": 18
+}

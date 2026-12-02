@@ -1,0 +1,7 @@
+﻿station_id,radius_km,pilot_neighbors,all_inventory_neighbors,outside_pilot_neighbors,outside_static_7kw_ac,outside_static_7kw_ac_piles,outside_static_7kw_ac_ids,outside_compatible_AC_providers,outside_compatible_AC_provider_ids,outside_compatible_AC_piles,dynamic_idle_validated
+1014,1.0,0,0,0,0,0,,0,,0,False
+1014,2.0,1,4,3,0,0,,2,"1004,1008",44,False
+1014,3.0,1,9,8,0,0,,2,"1004,1008",44,False
+1035,1.0,0,0,0,0,0,,0,,0,False
+1035,2.0,1,5,4,0,0,,0,,0,False
+1035,3.0,1,8,7,1,82,1069,1,1069,82,False

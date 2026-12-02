@@ -1,0 +1,17 @@
+{
+  "audit_date": "2026-12-02",
+  "audited_worktree_commit": "d6879eb962513047f61e143c83f7e206f8839778",
+  "known_successful_p3_commit": "9fcb05fd649234d5d0014ea357defdc27781cc4d",
+  "original_scientific_files_unchanged": true,
+  "tracked_scientific_files_hashed": 117,
+  "p4_p5_experiments_run": false,
+  "static_inventory_stations": 1682,
+  "static_eligible_7kw_ac": 1085,
+  "static_compatible_AC_provider_count": 1105,
+  "new_region_proposal_count": 3,
+  "coordinate_interpretation": "GCJ-02 per author GitHub; Dryad README conflicts (WGS-84); not resolved",
+  "dynamic_capacity_of_extra_stations_verified": false,
+  "input_time_series_parsed": false,
+  "existing_raw_bytes_read_for_checksum": true,
+  "new_time_series_downloaded_or_parsed": false
+}

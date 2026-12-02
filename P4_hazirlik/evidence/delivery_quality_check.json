@@ -1,0 +1,34 @@
+{
+  "P4_bilimsel_analiz": {
+    "rendered_pages": 5,
+    "native_equations": 3,
+    "equations_identical_to_previous_version": true,
+    "all_pages_visually_checked": true,
+    "hyperlinks": [
+      "https://github.com/IntelligentSystemsLab/UrbanEV",
+      "https://datadryad.org/dataset/doi:10.5061/dryad.np5hqc04z",
+      "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf"
+    ]
+  },
+  "P4_deney_protokolu_taslagi": {
+    "rendered_pages": 7,
+    "native_equations": 3,
+    "equations_identical_to_previous_version": true,
+    "all_pages_visually_checked": true,
+    "hyperlinks": [
+      "https://datadryad.org/dataset/doi:10.5061/dryad.np5hqc04z"
+    ]
+  },
+  "revision": "Anlamı koruyan sade dil düzenlemesi; formüller açıklamalı ek bölümlerine taşındı.",
+  "calculation_code_and_parameters_unchanged": true,
+  "protected_file_sha256": {
+    "audit_existing.py": "fd505486c041655fb6ccc928d1918caccf31bd42bf683ba869f79b078f31456c",
+    "math_checks.py": "7b54757d86dc9e1215e8b27d33663b0ccd9ad48ccc04402e9c6c545c191af4b6",
+    "native_math.py": "c30d5928e67cfb985411f46b761408ac6ce52f357a40751c5f12f1d92c7ab1aa",
+    "P4_parametre_taslagi.json": "ff5e136c0af8c6493b6ebaf6425d87566f085cc3af0223b4785b21e8d8a89900",
+    "equation_tex.json": "7734c1181857ab9d40b788bb888774bbd79492b2934e9dba11d44f441d8b0cfe"
+  },
+  "p3_source_files_unchanged": true,
+  "p3_source_audit_basis": "Önceki hazırlık incelemesindeki kayıt korunmuştur. Bu dil düzenlemesi P3 deposuna yazmaz.",
+  "p4_p5_experiments_run": false
+}

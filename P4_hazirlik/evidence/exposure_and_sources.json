@@ -1,0 +1,40 @@
+{
+  "review_date": "2026-12-02",
+  "p3_train_and_test_seen": true,
+  "old_30_other_month_quality_summaries_previously_seen": true,
+  "new_90_candidate_time_series_loaded_in_this_preparation": false,
+  "new_90_candidate_performance_computed": false,
+  "time_periods_are_proposals_not_verified_complete_data": true,
+  "no_claim_of_universal_blinding": "Only available project records can be audited; all new performance evaluation remains pending.",
+  "sources": [
+    {
+      "title": "UrbanEV author repository",
+      "url": "https://github.com/IntelligentSystemsLab/UrbanEV",
+      "use": "GCJ-02 statement, raw/processed distinction and availability/utilization distinction"
+    },
+    {
+      "title": "Dryad dataset README",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.np5hqc04z",
+      "use": "field definitions, consecutive busy observations, WGS-84 conflicting statement; no explicit interval-label convention found"
+    },
+    {
+      "title": "Boyd and Vandenberghe, Convex Optimization, section 3.1.8",
+      "url": "https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf",
+      "use": "General Jensen inequality; positive-part equality and weight decomposition are derived here"
+    },
+    {
+      "title": "P3 accepted scientific outputs",
+      "url": "https://github.com/irembykbktsss/Tez/tree/9fcb05fd649234d5d0014ea357defdc27781cc4d",
+      "use": "Existing results and metadata only; no new web CI assertion"
+    }
+  ],
+  "unresolved": [
+    "duration interval beginning/end",
+    "relative timing of duration and idle/slow_idle",
+    "local timezone confirmation",
+    "coordinate system source-version conflict",
+    "actual idle capacity of new providers",
+    "quality of new candidate panels",
+    "application-specific equivalence margin"
+  ]
+}

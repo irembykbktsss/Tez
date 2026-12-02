@@ -1,0 +1,212 @@
+{
+  "protocol_version": "p4-draft-0.1",
+  "date": "2026-12-02",
+  "approval_status": "pending_advisor_review",
+  "execution_allowed": false,
+  "p4_p5_experiments_run": false,
+  "research_question": "Zamansal çözünürlük hangi koşullarda hızlı onarım seçimlerinin karar kalitesini etkiler?",
+  "candidate_station_ids": {
+    "R1": [
+      2603,
+      2597,
+      2596,
+      2594,
+      2591,
+      2587,
+      2586,
+      2610,
+      2576,
+      2582,
+      2583,
+      2595,
+      2615,
+      2589,
+      2602,
+      2557,
+      2606,
+      2553,
+      2551,
+      2556,
+      2622,
+      2577,
+      2543,
+      2601,
+      2561,
+      2626,
+      2540,
+      2559,
+      2562,
+      2539
+    ],
+    "R2": [
+      1905,
+      1896,
+      1884,
+      1911,
+      1862,
+      1921,
+      1917,
+      1867,
+      1886,
+      1873,
+      1936,
+      1928,
+      1938,
+      1827,
+      1860,
+      1923,
+      1907,
+      1850,
+      1861,
+      1837,
+      1950,
+      1947,
+      1901,
+      1885,
+      2010,
+      1964,
+      1792,
+      1857,
+      1961,
+      1959
+    ],
+    "R3": [
+      1640,
+      1652,
+      1655,
+      1653,
+      1678,
+      1696,
+      1661,
+      1647,
+      1689,
+      1666,
+      1662,
+      1726,
+      1708,
+      1736,
+      1649,
+      1641,
+      1742,
+      1748,
+      1639,
+      1605,
+      1759,
+      1593,
+      1752,
+      1607,
+      1760,
+      1623,
+      1724,
+      1694,
+      1680,
+      1658
+    ]
+  },
+  "candidate_lists_metadata_only": true,
+  "new_raw_usage_series_opened": false,
+  "periods": [
+    {
+      "id": "V1",
+      "train_start": "2022-11-01",
+      "train_end_exclusive": "2022-11-15",
+      "test_start": "2022-11-15",
+      "test_end_exclusive": "2022-11-29"
+    },
+    {
+      "id": "V2",
+      "train_start": "2023-02-01",
+      "train_end_exclusive": "2023-02-15",
+      "test_start": "2023-02-15",
+      "test_end_exclusive": "2023-03-01"
+    }
+  ],
+  "period_quality_verified": false,
+  "timezone": {
+    "proposal": "Asia/Shanghai",
+    "source_confirmed": false
+  },
+  "timestamp_convention": {
+    "proposal": "interval_start",
+    "source_confirmed": false,
+    "relative_duration_idle_alignment_pending": true
+  },
+  "coordinate_system": {
+    "author_github": "GCJ-02",
+    "dryad_readme": "WGS-84",
+    "conflict_resolved": false
+  },
+  "fast_repair_minutes": 30,
+  "normal_repair_minutes": 120,
+  "priority_station_count": 3,
+  "resolutions_minutes": [
+    5,
+    60,
+    1440
+  ],
+  "radii_km": [
+    1,
+    2,
+    3
+  ],
+  "capacity_shares": [
+    0,
+    0.5,
+    1
+  ],
+  "network_scopes": [
+    "closed",
+    "expanded_compatible_AC"
+  ],
+  "provider_capacity_field": "slow_idle",
+  "provider_pile_type": "AC",
+  "provider_power_kw": 7,
+  "primary_metric": "additional_device_hours_per_hypothetical_outage",
+  "primary_comparator": "hourly_with_training_total_tie",
+  "primary_conditions": {
+    "radius_km": 2,
+    "start_regime": "uniform",
+    "capacity_shares": [
+      0.5,
+      1
+    ],
+    "network_scope": "expanded_compatible_AC"
+  },
+  "start_regimes": {
+    "uniform": null,
+    "morning": [
+      480,
+      600
+    ],
+    "evening": [
+      1020,
+      1140
+    ]
+  },
+  "tie_rule": [
+    "score_rounded_10_decimals_descending",
+    "training_total_descending",
+    "station_id_ascending"
+  ],
+  "random_selection_seed": 20261202,
+  "bootstrap_seed": 20261203,
+  "bootstrap_block_days": 2,
+  "bootstrap_block_sensitivity_days": 7,
+  "bootstrap_replicates": 5000,
+  "primary_simultaneous_interval_individual_level": 0.975,
+  "descriptive_interval_level": 0.95,
+  "common_complete_days_target_per_period": 14,
+  "common_complete_days_minimum_per_period": 10,
+  "common_quality_scope": "union_of_F_and_expanded_A_at_3km",
+  "imputation": false,
+  "quality_failure_action": "stop_affected_panel_before_performance_calculation_and_report",
+  "practical_equivalence_margin_device_hours": null,
+  "formal_equivalence_claim_allowed": false,
+  "required_decisions": [
+    "advisor_protocol_approval",
+    "timestamp_and_relative_alignment_interpretation",
+    "coordinate_system_resolution_or_explicit_condition",
+    "new_panel_quality_gate",
+    "practical_margin_or_estimation_only_scope"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "jensen": "\\phi\\!\\left(\\sum_{t\\in B}\\alpha_t z_t\\right)\\leq\\sum_{t\\in B}\\alpha_t\\phi(z_t),\\quad \\alpha_t\\geq0,\\quad\\sum_{t\\in B}\\alpha_t=1",
+  "gap": "G_B=P-\\max(0,P-N)=\\min(P,N)=\\frac{\\sum_{t\\in B}\\alpha_t|z_t|-\\left|\\sum_{t\\in B}\\alpha_t z_t\\right|}{2}",
+  "weight_split": "\\begin{aligned}\\sum_{t\\in B}w_t\\phi(z_t)-W\\phi(\\mu_u)&=J_B+W[\\phi(\\mu_w)-\\phi(\\mu_u)],\\\\J_B&=\\sum_{t\\in B}w_t\\phi(z_t)-W\\phi(\\mu_w)\\geq0.\\end{aligned}",
+  "model": "\\begin{aligned}N_i(R)&=\\{j\\in A:j\\ne i,d(i,j)\\leq R\\},\\\\c_{it}&=\\rho\\sum_{j\\in N_i(R)}a_{jt},\\quad e_{it}=\\max(0,x_{it}-c_{it}).\\end{aligned}",
+  "score": "g_i^{(r)}(s)=\\sum_{\\ell=6}^{23}e_{i,s+\\ell}^{(r)},\\quad S_i^{(r)}=\\sum_{s\\in\\mathcal S_{\\mathrm{train}}}p_s g_i^{(r)}(s),\\quad\\sum_s p_s=1",
+  "metric": "C_m=\\frac{1}{|F|\\,|\\mathcal S|}\\sum_{i\\in F}\\sum_{s\\in\\mathcal S}\\mathbf{1}\\{i\\in K_m\\}\\,g_i^{(5)}(s),\\quad D_{m,b}=C_m-C_b"
+}

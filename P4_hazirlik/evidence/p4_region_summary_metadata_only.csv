@@ -1,0 +1,4 @@
+﻿region,anchor_station_id,candidate_count,max_anchor_distance_km,candidate_piles,static_provider_pool_3km,min_distance_to_previous_candidates_km,time_series_examined,status
+R1,2603,30,2.9767850455208786,378,92,41.575741645608275,False,metadata_only_proposal_not_final
+R2,1905,30,2.05308252200741,240,107,28.204379500506878,False,metadata_only_proposal_not_final
+R3,1640,30,2.6354745536819437,341,67,12.909668111468864,False,metadata_only_proposal_not_final
